@@ -1,0 +1,229 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>அறிவிப்புகள் | காவடிக்கட்டு</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body class="notices-body">
+
+
+<header class="notice-topbar">
+
+    <a href="/" class="notice-home-icon" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+    </a>
+
+    <div class="language">
+        <button type="button" onclick="changeLanguage('en')">English</button>
+        <button type="button" onclick="changeLanguage('ta')">தமிழ்</button>
+    </div>
+
+</header>
+
+
+
+<main class="notices-page">
+
+    <div class="notices-heading">
+        <span class="notices-om">ॐ</span>
+
+        <p data-en="Eraniel Viswa Brahma Samuthayam"
+           data-ta="இரணியல் விஸ்வ பிரம்ம சமுதாயம்">
+            இரணியல் விஸ்வ பிரம்ம சமுதாயம்
+        </p>
+
+        <h1 data-en="Notice Board"
+            data-ta="அறிவிப்புகள்">அறிவிப்புகள்</h1>
+    </div>
+
+
+    <!-- BOARD 1 : MURUGAN DETAILS -->
+
+<section class="chalk-board">
+
+    <div class="chalk-board-title">
+        <i class="fa-solid fa-star"></i>
+
+        <h2 data-en="Murugan Details"
+            data-ta="முருகன் விவரங்கள்">முருகன் விவரங்கள்</h2>
+    </div>
+
+    <div class="murugan-compact-list">
+
+        <div class="murugan-row">
+            <div class="murugan-info">
+                <h3 data-en="Kavadi Murugan"
+                    data-ta="காவடி முருகன்">காவடி முருகன்</h3>
+
+                <p data-en="A. Saravanan Achari"
+                   data-ta="A. சரவணன் ஆச்சாரி">
+                    A. சரவணன் ஆச்சாரி
+                </p>
+            </div>
+        </div>
+
+        <div class="murugan-row">
+            <div class="murugan-info">
+                <h3 data-en="Vel Kavadi Murugan"
+                    data-ta="வேல் காவடி முருகன்">வேல் காவடி முருகன்</h3>
+
+                <p data-en="S.C. Praveen Kumar"
+                   data-ta="S.C. பிரவின் குமார்">
+                    S.C. பிரவின் குமார்
+                </p>
+            </div>
+        </div>
+
+        <div class="murugan-row">
+            <div class="murugan-info">
+                <h3 data-en="Vel Kavadi Murugan"
+                    data-ta="வேல் காவடி முருகன்">வேல் காவடி முருகன்</h3>
+
+                <p data-en="S.C. Muthu Mathan"
+                   data-ta="S.C. முத்து மதன்">
+                    S.C. முத்து மதன்
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- BOARD 2 : COMMITTEE OFFICE BEARERS -->
+
+    <section class="chalk-board">
+
+        <div class="chalk-board-title">
+            <i class="fa-solid fa-users"></i>
+
+            <h2 data-en="Kavadi Kattu Committee"
+                data-ta="காவடிக்கட்டு கமிட்டி">
+                காவடிக்கட்டு கமிட்டி
+            </h2>
+        </div>
+
+        <div class="committee-compact-grid">
+
+            <div class="committee-compact-item">
+                <h3 data-en="President" data-ta="தலைவர்">தலைவர்</h3>
+                <p data-en="Mr. A. Murugan" data-ta="திரு. A. முருகன்">
+                    திரு. A. முருகன்
+                </p>
+            </div>
+
+            <div class="committee-compact-item">
+                <h3 data-en="Vice President" data-ta="துணைத் தலைவர்">
+                    துணைத் தலைவர்
+                </h3>
+                <p data-en="Mr. S.C. Muthu Mathan"
+                   data-ta="திரு. S.C. முத்து மதன்">
+                    திரு. S.C. முத்து மதன்
+                </p>
+            </div>
+
+            <div class="committee-compact-item">
+                <h3 data-en="Treasurers" data-ta="பொருளாளர்கள்">
+                    பொருளாளர்கள்
+                </h3>
+                <p data-en="Mr. A. Aswanth" data-ta="திரு. A. அஷ்வந்த்">
+                    திரு. A. அஷ்வந்த்
+                </p>
+                <p data-en="Mr. P.R. Ahilesh" data-ta="திரு. P.R. அகிலேஷ்">
+                    திரு. P.R. அகிலேஷ்
+                </p>
+            </div>
+
+            <div class="committee-compact-item">
+                <h3 data-en="Secretaries" data-ta="செயலாளர்கள்">
+                    செயலாளர்கள்
+                </h3>
+                <p data-en="Mr. P.S. Manoj" data-ta="திரு. P.S. மனோஜ்">
+                    திரு. P.S. மனோஜ்
+                </p>
+                <p data-en="Mr. S. Ram Kumar" data-ta="திரு. S. ராம் குமார்">
+                    திரு. S. ராம் குமார்
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- BOARD 3 : COMMITTEE MEMBERS -->
+
+    <section class="chalk-board members-board">
+
+        <div class="chalk-board-title">
+            <i class="fa-solid fa-people-group"></i>
+
+            <h2 data-en="Committee Members"
+                data-ta="கமிட்டி உறுப்பினர்கள்">
+                கமிட்டி உறுப்பினர்கள்
+            </h2>
+        </div>
+
+        <div class="member-compact-grid">
+
+            <p data-en="Mr. S. Praveen Kumar"
+               data-ta="திரு. S. பிரவீன்குமார்">
+                திரு. S. பிரவீன்குமார்
+            </p>
+
+            <p data-en="Mr. N.S. Sabareesh"
+               data-ta="திரு. N.S. சபரீஷ்">
+                திரு. N.S. சபரீஷ்
+            </p>
+
+            <p data-en="Mr. V. Kousik"
+               data-ta="திரு. V. கௌசிக்">
+                திரு. V. கௌசிக்
+            </p>
+
+            <p data-en="Mr. Srinivas"
+               data-ta="திரு. ஸ்ரீனிவாஸ்">
+                திரு. ஸ்ரீனிவாஸ்
+            </p>
+
+        </div>
+
+        <div class="committee-signoff">
+            <p data-en="With regards" data-ta="இப்படிக்கு">இப்படிக்கு</p>
+
+            <h3 data-en="Kavadi Kattu Committee"
+                data-ta="காவடிக்கட்டு கமிட்டி">
+                காவடிக்கட்டு கமிட்டி
+            </h3>
+
+            <span data-en="Murugan Thunai" data-ta="முருகன் துணை">
+                முருகன் துணை
+            </span>
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    <p data-en="Murugan Thunai" data-ta="முருகன் துணை">முருகன் துணை</p>
+    <p>© 2027 Kavadi Kattu</p>
+</footer>
+
+
+<script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

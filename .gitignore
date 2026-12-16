@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual Environment
+venv/
+.venv/
+
+# Django
+*.log
+db.sqlite3
+media/
+
+# Secret files
+.env
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Collected static files
+staticfiles/
+
+# Cloudinary media files
+home/static/images/murugan.jpeg
+home/static/videos/kovil.mp4

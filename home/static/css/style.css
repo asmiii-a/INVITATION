@@ -1,0 +1,2295 @@
+
+/* =========================================================
+   KAVADI KATTU WEBSITE
+   COMPLETE CLEAN UPDATED STYLESHEET
+   Theme: Deep Maroon | Antique Gold | Chalkboard Green
+   Mobile First Responsive Design
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL SETTINGS
+========================================================= */
+
+:root {
+    --maroon-dark: #260711;
+    --maroon-deep: #350b18;
+    --maroon: #4b1022;
+    --maroon-mid: #681b30;
+    --maroon-light: #812d42;
+
+    --gold: #e8c477;
+    --gold-light: #ffe8ad;
+    --gold-dark: #ad7d35;
+
+    --cream: #fff0d1;
+    --text-light: #f9e9d0;
+
+    --board-green: #0b4937;
+    --board-dark: #073426;
+    --wood: #805025;
+
+    --shadow: rgba(20, 3, 9, 0.45);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--maroon-dark);
+    color: var(--text-light);
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   2. HOME PAGE NAVBAR
+========================================================= */
+
+.navbar {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    padding: 17px 5%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    background: linear-gradient(
+        110deg,
+        #2b0712,
+        #581326,
+        #350b18
+    );
+
+    color: var(--gold);
+    border-bottom: 1px solid rgba(243, 213, 138, 0.65);
+    box-shadow: 0 5px 25px rgba(20, 3, 9, 0.35);
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: #fff1d0;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--gold-light);
+    text-shadow: 0 0 10px rgba(255, 220, 145, 0.45);
+}
+
+
+/* =========================================================
+   3. LANGUAGE BUTTONS
+========================================================= */
+
+.language,
+.notice-language {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.language button,
+.notice-language button {
+    padding: 5px 9px;
+    color: var(--gold);
+    background: transparent;
+    border: 1px solid rgba(232, 196, 119, 0.5);
+    border-radius: 5px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.language button:hover,
+.language button.active,
+.notice-language button:hover,
+.notice-language button.active {
+    color: var(--maroon-dark);
+    background: var(--gold);
+    border-color: var(--gold-light);
+}
+
+
+/* =========================================================
+   4. HOME HERO SECTION
+========================================================= */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+
+    min-height: 620px;
+    padding: 100px 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    overflow: hidden;
+
+    color: var(--cream);
+
+    background: linear-gradient(
+        115deg,
+        #260711,
+        #501124,
+        #812d42,
+        #511421,
+        #260711
+    );
+
+    background-size: 300% 300%;
+    animation: maroonFlow 14s ease infinite;
+}
+
+.mantra {
+    color: var(--gold);
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 12px rgba(255, 215, 130, 0.55);
+}
+
+.hero h1 {
+    color: var(--gold-light);
+    font-size: clamp(42px, 7vw, 75px);
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(255, 220, 145, 0.45);
+}
+
+.gold-line {
+    width: 120px;
+    height: 2px;
+    margin: 10px auto 30px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold-light),
+        transparent
+    );
+    box-shadow: 0 0 12px rgba(232, 196, 119, 0.7);
+}
+
+.hero h2 {
+    color: var(--cream);
+    font-size: clamp(22px, 4vw, 32px);
+    margin-bottom: 15px;
+}
+
+.hero h3 {
+    color: var(--gold);
+    font-size: clamp(20px, 4vw, 30px);
+}
+
+.welcome {
+    max-width: 760px;
+    margin: 30px 0;
+    line-height: 1.8;
+}
+
+.hero-btn {
+    display: inline-block;
+    padding: 14px 30px;
+
+    color: #3b0c19;
+    background: linear-gradient(135deg, #f6d995, #d5a94f);
+
+    border: 1px solid var(--gold-light);
+    border-radius: 30px;
+
+    text-decoration: none;
+    font-weight: bold;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.25);
+    transition: 0.3s ease;
+}
+
+.hero-btn:hover {
+    color: var(--gold-light);
+    background: linear-gradient(135deg, #681b30, #350b18);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================================
+   5. MURUGAN IMAGE
+========================================================= */
+
+.murugan-image {
+    width: 180px;
+    height: 180px;
+    margin-bottom: 25px;
+    padding: 7px;
+
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+
+    background: rgba(255, 220, 160, 0.06);
+    box-shadow: 0 0 25px rgba(232, 196, 119, 0.3);
+}
+
+.murugan-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+
+/* =========================================================
+   6. HOME PAGE VIDEO
+========================================================= */
+
+.video-banner {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    height: 650px;
+    overflow: hidden;
+
+    background: #2d1018;
+}
+
+.video-banner video {
+    position: relative;
+    z-index: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    text-align: center;
+
+    color: var(--cream);
+    background: rgba(35, 8, 15, 0.22);
+
+    pointer-events: none;
+}
+
+.video-overlay h2 {
+    color: var(--gold-light);
+    font-size: clamp(32px, 5vw, 55px);
+    text-shadow: 0 0 15px rgba(255, 215, 130, 0.6);
+}
+
+.video-overlay p {
+    margin-top: 12px;
+    color: #fff3df;
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   7. INVITATION SECTION
+========================================================= */
+
+.invitation {
+    position: relative;
+    isolation: isolate;
+
+    padding: 90px 20px;
+    overflow: hidden;
+    text-align: center;
+
+    background:
+        radial-gradient(
+            circle at 15% 15%,
+            rgba(151, 55, 73, 0.34),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(183, 128, 53, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #260711,
+            #4a1022,
+            #681b30,
+            #350b18,
+            #260711
+        );
+
+    background-size: 100% 100%, 100% 100%, 250% 250%;
+    animation: invitationMaroonFlow 18s ease infinite;
+}
+
+.invitation-card {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+    padding: 60px 35px;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(232, 196, 119, 0.12),
+            transparent 42%
+        ),
+        linear-gradient(
+            145deg,
+            #3a0b19,
+            #571326,
+            #42101f,
+            #2d0915
+        );
+
+    border: 2px solid #bd9146;
+    border-radius: 8px;
+
+    outline: 1px solid rgba(255, 224, 158, 0.25);
+    outline-offset: 4px;
+
+    box-shadow:
+        0 18px 45px rgba(10, 0, 4, 0.42),
+        0 0 22px rgba(179, 138, 67, 0.2),
+        inset 0 0 35px rgba(0, 0, 0, 0.16);
+
+    animation: invitationReveal 1s ease both;
+}
+
+.invitation-card::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset: 10px;
+
+    border: 1px solid rgba(232, 196, 119, 0.48);
+    pointer-events: none;
+}
+
+.invitation-card::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+
+    top: 0;
+    left: -130%;
+
+    width: 65%;
+    height: 100%;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 225, 160, 0.04),
+        rgba(255, 239, 196, 0.16),
+        rgba(255, 225, 160, 0.04),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+    animation: cardLightSweep 9s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.invitation-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.invitation-ornament {
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.invitation-label {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.invitation-card h2 {
+    color: var(--gold-light);
+    font-size: 35px;
+    margin: 20px 0;
+}
+
+.invitation-card h3 {
+    color: #f0cc83;
+    font-size: 25px;
+    line-height: 1.7;
+    margin: 25px 0;
+}
+
+.invitation-message {
+    max-width: 650px;
+    margin: 25px auto;
+
+    color: #f3dfca;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.invitation-preview {
+    max-width: 330px;
+    margin: 35px auto;
+    padding: 30px 20px;
+
+    border: 1px dashed rgba(232, 196, 119, 0.8);
+    border-radius: 8px;
+
+    background: rgba(35, 5, 15, 0.45);
+}
+
+.invitation-preview i {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.invitation-preview h4 {
+    color: var(--gold-light);
+    margin-bottom: 8px;
+}
+
+.invitation-preview p {
+    color: #e9c98d;
+    font-size: 14px;
+}
+
+.invitation-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.invitation-btn {
+    padding: 13px 22px;
+
+    color: #fff0d1;
+    background: linear-gradient(135deg, #702238, #4b1022);
+
+    border: 1px solid var(--gold-dark);
+    border-radius: 5px;
+
+    font-size: 14px;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.invitation-btn i {
+    margin-right: 8px;
+}
+
+.invitation-bottom {
+    color: var(--gold);
+    margin-top: 40px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   8. CONTACT AND DONATION SECTION
+========================================================= */
+
+.contact-donation {
+    padding: 65px 6%;
+    text-align: center;
+
+    color: #f8e8c5;
+    background: linear-gradient(
+        135deg,
+        #260711,
+        #3b0b19,
+        #260711
+    );
+}
+
+.contact-heading {
+    max-width: 750px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.contact-heading > span {
+    color: #d8ad58;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.contact-heading h2 {
+    color: var(--gold);
+    font-size: 32px;
+    margin: 13px 0;
+}
+
+.contact-heading p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.donation-subheading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.donation-subheading h3 {
+    color: var(--gold);
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+.donation-subheading p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.donation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    max-width: 1050px;
+    margin: auto;
+    gap: 24px;
+}
+
+.donation-card[hidden] {
+    display: none !important;
+}
+
+.donation-card {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    min-width: 0;
+    padding: 24px;
+
+    background: linear-gradient(145deg, #3c0d1b, #280711);
+    border: 1px solid rgba(220, 180, 100, 0.65);
+    border-radius: 15px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: 0.3s ease;
+}
+
+.donation-card:hover {
+    transform: translateY(-3px);
+}
+
+.qr-container {
+    flex-shrink: 0;
+    width: 155px;
+    padding: 9px;
+
+    background: #fff;
+    border-radius: 10px;
+}
+
+.upi-qr {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.donation-details {
+    min-width: 0;
+    flex: 1;
+}
+
+.donation-label {
+    color: #d8ad58;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.donation-details h4 {
+    color: #f0cf8b;
+    font-size: 21px;
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+
+.upi-id {
+    color: #f5e4c1;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    margin-bottom: 15px;
+}
+
+.donation-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.donation-btn,
+.donation-card button,
+.qr-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: fit-content;
+    min-height: 0;
+
+    padding: 7px 10px;
+
+    color: #f3d69b;
+    background: transparent;
+
+    border: 1px solid #d6ad62;
+    border-radius: 6px;
+
+    text-decoration: none;
+    font-size: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.donation-btn:hover,
+.donation-card button:hover,
+.qr-download:hover {
+    color: var(--maroon-dark);
+    background: #d6ad62;
+}
+
+.scan-note {
+    color: #d8ad58;
+    font-size: 12px;
+    margin-top: 13px;
+}
+
+.contact-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    color: #f0d49a;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    text-decoration: none;
+    margin: 5px 0 12px;
+}
+
+.contact-phone:hover {
+    color: #fff;
+}
+
+
+/* =========================================================
+   9. FOOTER
+========================================================= */
+
+footer {
+    position: relative;
+
+    padding: 30px;
+    text-align: center;
+
+    color: var(--gold);
+    background: linear-gradient(
+        110deg,
+        #260711,
+        #48131d,
+        #2b0712
+    );
+
+    border-top: 1px solid rgba(243, 213, 138, 0.6);
+}
+
+
+/* =========================================================
+   10. HOME GOLD GLITTER CANVAS
+========================================================= */
+
+#gold-glitter-canvas {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    z-index: 0;
+    pointer-events: none;
+    background: transparent;
+}
+
+.hero > *:not(#gold-glitter-canvas) {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================================================
+   11. NOTICES PAGE - COMMON PAGE SETTINGS
+========================================================= */
+
+.notices-body {
+    min-height: 100vh;
+    background: var(--maroon-dark);
+}
+
+/* Works with the existing .notices-page HTML too */
+
+.notices-page {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto;
+    padding: 18px 12px 28px;
+
+    background: transparent;
+}
+
+/* Notices heading */
+
+.notices-heading {
+    text-align: center;
+    margin-bottom: 17px;
+}
+
+.notices-om {
+    display: block;
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 4px;
+}
+
+.notices-heading p {
+    color: var(--text-light);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.notices-heading h1 {
+    color: var(--gold-light);
+    font-size: 25px;
+    line-height: 1.4;
+    margin-top: 5px;
+}
+
+.notices-heading h1::after {
+    content: "";
+    display: block;
+
+    width: 65px;
+    height: 2px;
+
+    margin: 8px auto 0;
+    background: var(--gold);
+}
+
+
+/* =========================================================
+   12. NOTICES PAGE - COMPACT HEADER
+========================================================= */
+
+/* If the older HTML uses .navbar, this keeps it compact
+   when the page contains .notices-page. */
+
+body:has(.notices-page) .navbar,
+.notices-navbar {
+    min-height: 0;
+    padding: 9px 12px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+}
+
+body:has(.notices-page) .navbar .logo,
+.notices-navbar .logo {
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+/* Hide the large navigation links on Notices page */
+
+body:has(.notices-page) .navbar nav,
+.notices-navbar nav {
+    display: none;
+}
+
+/* Compact Home button */
+
+.notice-home-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    padding: 6px 10px;
+
+    color: var(--maroon-dark);
+    background: linear-gradient(135deg, #f6d995, #d5a94f);
+
+    border: 1px solid var(--gold-light);
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.notice-home-btn:hover {
+    color: var(--gold-light);
+    background: var(--maroon);
+}
+
+/* If language buttons are present in the notices header */
+
+body:has(.notices-page) .navbar .language,
+.notices-navbar .notice-language {
+    display: flex;
+    flex-shrink: 0;
+    gap: 4px;
+}
+
+body:has(.notices-page) .navbar .language button,
+.notices-navbar .notice-language button {
+    padding: 4px 7px;
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   13. NEW COMPACT CHALKBOARD DESIGN
+   Use these classes for separate boards
+========================================================= */
+
+.chalk-board {
+    position: relative;
+
+    width: 100%;
+    margin: 0 auto 14px;
+    padding: 13px 12px;
+
+    background:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255, 255, 255, 0.018) 0px,
+            rgba(255, 255, 255, 0.018) 2px,
+            transparent 2px,
+            transparent 7px
+        ),
+        linear-gradient(
+            135deg,
+            #073c2d,
+            #0b4937 50%,
+            #073426
+        );
+
+    border: 5px solid var(--wood);
+    border-radius: 7px;
+
+    outline: 1px solid #d6a34d;
+    outline-offset: -8px;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.5),
+        inset 0 0 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Board title */
+
+.chalk-board-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    padding-bottom: 9px;
+    margin-bottom: 9px;
+
+    border-bottom: 1px dashed rgba(255, 232, 173, 0.4);
+}
+
+.chalk-board-title i {
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.chalk-board-title h2 {
+    color: var(--gold-light);
+    font-size: 17px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* =========================================================
+   14. MURUGAN DETAILS - COMPACT RECTANGLES
+========================================================= */
+
+.murugan-compact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.murugan-row {
+    display: grid;
+    grid-template-columns: 27px minmax(0, 1fr);
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 6px;
+
+    border: 1px dashed rgba(255, 232, 173, 0.42);
+    border-radius: 5px;
+
+    background: rgba(0, 0, 0, 0.10);
+}
+
+.murugan-number {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.murugan-info {
+    min-width: 0;
+    text-align: center;
+}
+
+.murugan-info h3 {
+    color: var(--gold-light);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 2px;
+}
+
+.murugan-info p {
+    color: #fff4df;
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.murugan-info small {
+    display: block;
+    color: #e8d9b8;
+    font-size: 10px;
+    line-height: 1.5;
+    margin-top: 1px;
+}
+
+
+/* =========================================================
+   15. COMMITTEE BOARD
+========================================================= */
+
+.committee-compact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.committee-compact-item {
+    min-width: 0;
+
+    padding: 8px 5px;
+    text-align: center;
+
+    border: 1px dashed rgba(255, 232, 173, 0.4);
+    border-radius: 5px;
+
+    background: rgba(0, 0, 0, 0.10);
+}
+
+.committee-compact-item h3 {
+    color: var(--gold-light);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 4px;
+}
+
+.committee-compact-item p {
+    color: #fff4df;
+    font-size: 11px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   16. MEMBERS BOARD
+========================================================= */
+
+.member-compact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+
+.member-compact-grid p {
+    min-width: 0;
+
+    color: #fff4df;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+
+    padding: 7px 4px;
+
+    border: 1px dashed rgba(255, 232, 173, 0.4);
+    border-radius: 5px;
+
+    background: rgba(0, 0, 0, 0.10);
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   17. COMMITTEE SIGNATURE
+========================================================= */
+
+.committee-signoff {
+    text-align: center;
+
+    margin-top: 10px;
+    padding-top: 9px;
+
+    border-top: 1px dashed rgba(255, 232, 173, 0.4);
+}
+
+.committee-signoff p {
+    color: #e8d9b8;
+    font-size: 11px;
+}
+
+.committee-signoff h3 {
+    color: var(--gold-light);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 3px 0;
+}
+
+.committee-signoff span {
+    color: var(--gold);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   18. OLD NOTICES HTML - COMPATIBILITY STYLES
+   These styles work if the older notices.html is still used.
+========================================================= */
+
+.notice-board {
+    position: relative;
+
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+
+    padding: 22px 17px;
+
+    background:
+        repeating-linear-gradient(
+            5deg,
+            #173c2e 0px,
+            #173c2e 3px,
+            #193729 4px,
+            #142f25 7px
+        );
+
+    border: 7px solid var(--wood);
+    border-radius: 8px;
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.5),
+        inset 0 0 18px rgba(0, 0, 0, 0.4),
+        0 0 0 2px #b17b39;
+}
+
+.board-top-decoration {
+    text-align: center;
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.board-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.notice-board > h1 {
+    text-align: center;
+    color: var(--gold-light);
+    font-size: 26px;
+    line-height: 1.4;
+    margin: 7px 0;
+}
+
+.chalk-line {
+    width: 70px;
+    height: 2px;
+    margin: 9px auto 20px;
+    background: var(--gold);
+}
+
+.board-section {
+    margin-bottom: 18px;
+}
+
+.board-section > h2 {
+    color: var(--gold-light);
+    font-size: 18px;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.board-section > h2 i {
+    color: var(--gold);
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+.murugan-notice {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.murugan-person {
+    min-width: 0;
+
+    padding: 10px 8px;
+    text-align: center;
+
+    border: 1px dashed rgba(255, 255, 255, 0.4);
+    border-radius: 6px;
+
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.person-number {
+    display: block;
+    color: var(--gold);
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.murugan-person h3 {
+    color: var(--gold-light);
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.person-name {
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.father-name {
+    color: #e6e0d3;
+    font-size: 11px;
+    line-height: 1.5;
+    margin-top: 1px;
+}
+
+.second-person {
+    margin-top: 9px;
+}
+
+.chalk-divider {
+    width: 100%;
+    height: 1px;
+    margin: 18px 0;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.committee-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.committee-item {
+    min-width: 0;
+
+    padding: 10px 6px;
+    text-align: center;
+
+    border: 1px dashed rgba(255, 255, 255, 0.35);
+    border-radius: 6px;
+
+    background: rgba(0, 0, 0, 0.12);
+}
+
+.committee-item h3 {
+    color: var(--gold-light);
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.committee-item p {
+    color: #fff8e9;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.members-item {
+    grid-column: 1 / -1;
+}
+
+.members-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 8px;
+}
+
+.board-footer {
+    text-align: center;
+    margin-top: 15px;
+    color: #fff4df;
+    line-height: 1.7;
+}
+
+.board-footer h3 {
+    color: var(--gold-light);
+    font-size: 17px;
+}
+
+.board-footer span {
+    display: inline-block;
+    color: var(--gold);
+    margin-top: 5px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   19. ANIMATIONS
+========================================================= */
+
+@keyframes maroonFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes invitationMaroonFlow {
+    0% {
+        background-position: center, center, 0% 50%;
+    }
+
+    50% {
+        background-position: center, center, 100% 50%;
+    }
+
+    100% {
+        background-position: center, center, 0% 50%;
+    }
+}
+
+@keyframes cardLightSweep {
+    0%, 15% {
+        left: -130%;
+    }
+
+    75%, 100% {
+        left: 150%;
+    }
+}
+
+@keyframes invitationReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   20. TABLET VIEW
+========================================================= */
+
+@media (min-width: 701px) {
+
+    .notices-page {
+        padding: 25px 20px 35px;
+    }
+
+    .notices-heading h1 {
+        font-size: 29px;
+    }
+
+    .chalk-board {
+        padding: 17px 22px;
+        margin-bottom: 18px;
+    }
+
+    .murugan-compact-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .murugan-row {
+        grid-template-columns: 1fr;
+        padding: 12px 8px;
+    }
+
+    .murugan-info h3 {
+        font-size: 14px;
+    }
+
+    .murugan-info p {
+        font-size: 13px;
+    }
+
+    .committee-compact-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .committee-compact-item {
+        padding: 12px 7px;
+    }
+
+    .committee-compact-item p {
+        font-size: 12px;
+    }
+
+    .member-compact-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .notices-body footer {
+        padding: 16px 10px;
+    }
+}
+
+
+/* =========================================================
+   21. MOBILE VIEW
+========================================================= */
+
+@media (max-width: 700px) {
+
+    /* HOME NAVBAR */
+
+    .navbar {
+        padding: 10px 8px;
+        gap: 8px;
+    }
+
+    .logo {
+        width: 100%;
+        text-align: center;
+        font-size: 17px;
+    }
+
+    .navbar nav {
+        display: flex;
+        flex: 1;
+        flex-wrap: nowrap;
+        justify-content: center;
+        gap: clamp(5px, 1.7vw, 9px);
+        min-width: 0;
+    }
+
+    .navbar nav a {
+        font-size: clamp(9px, 2.7vw, 12px);
+        white-space: nowrap;
+    }
+
+    .language button {
+        padding: 3px 5px;
+        font-size: 10px;
+    }
+
+
+    /* HERO */
+
+    .hero {
+        min-height: 430px;
+        padding: 42px 12px;
+        background-size: 250% 250%;
+    }
+
+    .murugan-image {
+        width: 112px;
+        height: 112px;
+        margin-bottom: 14px;
+    }
+
+    .mantra {
+        font-size: 12px;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+
+    .hero h1 {
+        font-size: clamp(25px, 6.8vw, 36px);
+        line-height: 1.3;
+        margin-bottom: 10px;
+    }
+
+    .gold-line {
+        width: 85px;
+        margin: 6px auto 15px;
+    }
+
+    .hero h2 {
+        font-size: 18px;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+
+    .hero h3 {
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+    .welcome {
+        max-width: 100%;
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 14px 0;
+    }
+
+    .hero-btn {
+        padding: 9px 20px;
+        font-size: 12px;
+    }
+
+
+    /* VIDEO */
+
+    .video-banner {
+        height: 260px;
+    }
+
+    .video-overlay {
+        padding: 14px;
+    }
+
+    .video-overlay h2 {
+        font-size: 27px;
+    }
+
+    .video-overlay p {
+        font-size: 13px;
+    }
+
+
+    /* INVITATION */
+
+    .invitation {
+        padding: 22px 10px;
+    }
+
+    .invitation-card {
+        width: 100%;
+        max-width: 100%;
+        padding: 22px 14px;
+
+        border-width: 1.5px;
+        outline-offset: 2px;
+        border-radius: 7px;
+    }
+
+    .invitation-card::before {
+        inset: 7px;
+    }
+
+    .invitation-ornament {
+        font-size: 17px;
+        margin-bottom: 8px;
+    }
+
+    .invitation-label {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        margin-bottom: 7px;
+    }
+
+    .invitation-card h2 {
+        font-size: clamp(18px, 5vw, 21px);
+        line-height: 1.35;
+        margin: 8px 0;
+    }
+
+    .invitation-card h3 {
+        font-size: clamp(14px, 4vw, 16px);
+        line-height: 1.45;
+        margin: 9px 0;
+    }
+
+    .invitation-message {
+        font-size: 11.5px;
+        line-height: 1.55;
+        margin: 10px auto;
+    }
+
+    .invitation-preview {
+        max-width: 235px;
+        margin: 13px auto;
+        padding: 14px 10px;
+    }
+
+    .invitation-preview i {
+        font-size: 25px;
+        margin-bottom: 6px;
+    }
+
+    .invitation-preview h4 {
+        font-size: 13px;
+        margin-bottom: 5px;
+    }
+
+    .invitation-preview p {
+        font-size: 11px;
+    }
+
+    .invitation-actions {
+        gap: 7px;
+        margin-top: 11px;
+    }
+
+    .invitation-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .invitation-bottom {
+        margin-top: 14px;
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+
+    /* DONATION */
+
+    .contact-donation {
+        padding: 35px 12px;
+    }
+
+    .contact-heading {
+        margin-bottom: 22px;
+    }
+
+    .contact-heading h2 {
+        font-size: 22px;
+    }
+
+    .contact-heading p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .donation-subheading {
+        margin-bottom: 20px;
+    }
+
+    .donation-subheading h3 {
+        font-size: 17px;
+    }
+
+    .donation-subheading p {
+        font-size: 11px;
+    }
+
+    .donation-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .donation-card {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+
+        width: 100%;
+        min-height: 0;
+
+        padding: 12px;
+        gap: 12px;
+        border-radius: 10px;
+    }
+
+    .qr-container {
+        flex-shrink: 0;
+        width: 92px;
+        padding: 5px;
+        border-radius: 7px;
+    }
+
+    .donation-details {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .donation-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .donation-details h4 {
+        font-size: 16px;
+        margin: 5px 0;
+    }
+
+    .contact-phone {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 3px 0 8px;
+    }
+
+    .upi-id {
+        font-size: 10px;
+        margin-bottom: 9px;
+    }
+
+    .donation-actions {
+        gap: 5px;
+    }
+
+    .donation-actions .donation-btn {
+        padding: 5px 7px;
+        font-size: 8px;
+        line-height: 1.2;
+    }
+
+    .donation-actions .donation-btn i {
+        font-size: 8px;
+    }
+
+    .scan-note {
+        font-size: 10px;
+        margin-top: 7px;
+    }
+
+
+    /* NOTICES PAGE */
+
+    .notices-page {
+        padding: 14px 9px 22px;
+    }
+
+    .notices-heading {
+        margin-bottom: 13px;
+    }
+
+    .notices-om {
+        font-size: 21px;
+    }
+
+    .notices-heading p {
+        font-size: 11px;
+    }
+
+    .notices-heading h1 {
+        font-size: 22px;
+    }
+
+
+    /* COMPACT CHALKBOARDS */
+
+    .chalk-board {
+        padding: 12px 10px;
+        margin-bottom: 12px;
+        border-width: 4px;
+        border-radius: 6px;
+    }
+
+    .chalk-board-title {
+        gap: 6px;
+        padding-bottom: 7px;
+        margin-bottom: 8px;
+    }
+
+    .chalk-board-title i {
+        font-size: 12px;
+    }
+
+    .chalk-board-title h2 {
+        font-size: 15px;
+        line-height: 1.5;
+    }
+
+
+    /* MURUGAN ROWS */
+
+    .murugan-compact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .murugan-row {
+        grid-template-columns: 25px minmax(0, 1fr);
+        gap: 5px;
+        padding: 7px 5px;
+    }
+
+    .murugan-number {
+        font-size: 10px;
+    }
+
+    .murugan-info h3 {
+        font-size: 12px;
+        line-height: 1.5;
+        margin-bottom: 2px;
+    }
+
+    .murugan-info p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .murugan-info small {
+        font-size: 10px;
+    }
+
+
+    /* COMMITTEE */
+
+    .committee-compact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .committee-compact-item {
+        padding: 7px 4px;
+    }
+
+    .committee-compact-item h3 {
+        font-size: 11px;
+        line-height: 1.5;
+        margin-bottom: 3px;
+    }
+
+    .committee-compact-item p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+
+    /* MEMBERS */
+
+    .member-compact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .member-compact-grid p {
+        font-size: 11px;
+        padding: 6px 3px;
+        line-height: 1.5;
+    }
+
+
+    /* SIGNATURE */
+
+    .committee-signoff {
+        margin-top: 8px;
+        padding-top: 7px;
+    }
+
+    .committee-signoff p {
+        font-size: 10px;
+    }
+
+    .committee-signoff h3 {
+        font-size: 13px;
+    }
+
+    .committee-signoff span {
+        font-size: 10px;
+    }
+
+
+    /* OLD NOTICE HTML */
+
+    .notice-board {
+        padding: 18px 10px;
+        border-width: 5px;
+    }
+
+    .board-top-decoration {
+        font-size: 20px;
+        margin-bottom: 6px;
+    }
+
+    .board-subtitle {
+        font-size: 11px;
+    }
+
+    .notice-board > h1 {
+        font-size: 23px;
+    }
+
+    .chalk-line {
+        margin-bottom: 17px;
+    }
+
+    .board-section {
+        margin-bottom: 15px;
+    }
+
+    .board-section > h2 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .murugan-notice {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .murugan-person {
+        padding: 9px 7px;
+    }
+
+    .murugan-person h3 {
+        font-size: 14px;
+        margin-bottom: 4px;
+    }
+
+    .person-name {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .father-name {
+        font-size: 10px;
+    }
+
+    .committee-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .committee-item {
+        padding: 8px 4px;
+    }
+
+    .committee-item h3 {
+        font-size: 11px;
+    }
+
+    .committee-item p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .members-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3px 5px;
+    }
+
+    .board-footer {
+        margin-top: 10px;
+    }
+
+    .board-footer h3 {
+        font-size: 15px;
+    }
+
+    footer {
+        padding: 15px 10px;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+}
+
+
+/* =========================================================
+   22. EXTRA SMALL MOBILE PHONES
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .navbar {
+        padding-left: 4px;
+        padding-right: 4px;
+    }
+
+    .logo {
+        font-size: 15px;
+    }
+
+    .navbar nav {
+        gap: 4px;
+    }
+
+    .navbar nav a {
+        font-size: 8px;
+    }
+
+    .language button {
+        padding: 2px 3px;
+        font-size: 9px;
+    }
+
+    .hero {
+        min-height: 395px;
+        padding: 32px 9px;
+    }
+
+    .murugan-image {
+        width: 98px;
+        height: 98px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .video-banner {
+        height: 215px;
+    }
+
+    .invitation {
+        padding: 17px 7px;
+    }
+
+    .invitation-card {
+        padding: 19px 10px;
+    }
+
+    .invitation-card h2 {
+        font-size: 18px;
+    }
+
+    .invitation-card h3 {
+        font-size: 14px;
+    }
+
+    .invitation-message {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .invitation-preview {
+        max-width: 215px;
+        padding: 12px 8px;
+    }
+
+    .donation-card {
+        padding: 10px 8px;
+        gap: 9px;
+    }
+
+    .qr-container {
+        width: 80px;
+    }
+
+    .donation-details h4 {
+        font-size: 14px;
+    }
+
+    .contact-phone {
+        font-size: 14px;
+    }
+
+    .upi-id {
+        font-size: 9px;
+    }
+
+    .donation-actions .donation-btn {
+        padding: 5px 6px;
+        font-size: 8px;
+    }
+
+    .notices-page {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .chalk-board {
+        padding: 11px 8px;
+    }
+
+    .chalk-board-title h2 {
+        font-size: 14px;
+    }
+
+    .murugan-info h3 {
+        font-size: 11px;
+    }
+
+    .murugan-info p {
+        font-size: 11px;
+    }
+
+    .committee-compact-item p,
+    .member-compact-grid p {
+        font-size: 10px;
+    }
+
+    .notice-board {
+        padding: 15px 8px;
+    }
+
+    .notice-board > h1 {
+        font-size: 21px;
+    }
+
+    .board-section > h2 {
+        font-size: 15px;
+    }
+
+    .person-name {
+        font-size: 11px;
+    }
+
+    .committee-item p {
+        font-size: 9px;
+    }
+}
+
+
+/* =========================================================
+   23. ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* ==========================================
+   NOTICES PAGE - TOP BAR SPACING
+========================================== */
+
+.notice-topbar {
+    min-height: 65px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Home icon */
+.notice-home-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-top: 5px;
+    color: #e8c477;
+    font-size: 17px;
+    text-decoration: none;
+}
+
+/* Language buttons */
+.notice-topbar .language {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.notice-topbar .language button {
+    padding: 5px 9px;
+    font-size: 11px;
+    border: 1px solid rgba(232,196,119,0.5);
+    border-radius: 5px;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .notice-topbar {
+        min-height: 62px;
+        padding: 13px 14px;
+    }
+
+    .notice-home-icon,
+    .notice-topbar .language {
+        margin-top: 6px;
+    }
+}
+/* ==========================================
+   FIX - MURUGAN DETAILS TEXT OVERFLOW
+========================================== */
+
+.murugan-compact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+}
+
+.murugan-row {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 10px;
+    text-align: center;
+    border: 1px dashed rgba(255, 232, 173, 0.42);
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.10);
+}
+
+.murugan-info {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+}
+
+.murugan-info h3 {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.murugan-info p {
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* DESKTOP */
+@media (min-width: 700px) {
+    .murugan-compact-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .murugan-row {
+        padding: 15px 10px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 699px) {
+    .murugan-compact-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .murugan-row {
+        padding: 10px 8px;
+    }
+
+    .murugan-info h3 {
+        font-size: 14px;
+    }
+
+    .murugan-info p {
+        font-size: 14px;
+    }
+}

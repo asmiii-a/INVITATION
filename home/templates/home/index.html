@@ -1,0 +1,321 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kavadi Kattu | Murugan Thunai</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">ॐ <span data-en="Kavadi Kattu" data-ta="காவடிக்கட்டு">Kavadi Kattu</span></div>
+
+        <nav>
+            <a href="#home" data-en="Home" data-ta="முகப்பு">Home</a>
+            <a href="#invitation" data-en="Invitation" data-ta="அழைப்பிதழ்">Invitation</a>
+            <a href="/notices/" data-en="Notices" data-ta="அறிவிப்புகள்">Notices</a>
+            <a href="#contact" data-en="Contact" data-ta="தொடர்பு">Contact</a>
+        </nav>
+
+        <div class="language">
+            <button onclick="changeLanguage('en')">English</button>
+            <span>|</span>
+            <button onclick="changeLanguage('ta')">தமிழ்</button>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+    <div class="murugan-image">
+    <img src="https://res.cloudinary.com/t3itsifw/image/upload/v1797421625/murugan.jpg" alt="Lord Murugan">
+</div>
+        <p class="mantra" data-en="Om Virat Viswa Brahmane Namaha"
+           data-ta="ஓம் விராட் விஸ்வ பிரம்மனே நம:">
+           Om Virat Viswa Brahmane Namaha
+        </p>
+
+        <h1 data-en="Murugan Thunai" data-ta="முருகன் துணை">
+            Murugan Thunai
+        </h1>
+
+        <div class="gold-line"></div>
+
+        <h2 data-en="Eraniel Viswa Brahma Samudhayam"
+            data-ta="இரணியல் விஸ்வ பிரம்ம சமுதாய">
+            Eraniel Viswa Brahma Samudhayam
+        </h2>
+
+        <h3 data-en="48th Thiruchendur Kavadi Kattu"
+            data-ta="48-வது திருச்செந்தூர் காவடிக் கட்டு">
+            48th Thiruchendur Kavadi Kattu
+        </h3>
+
+        <p class="welcome"
+           data-en="Anbana Varaverpu! Welcome to our sacred celebration."
+           data-ta="அன்பான வரவேற்பு! எங்கள் திருவிழாவிற்கு உங்களை அன்புடன் வரவேற்கிறோம்.">
+           Anbana Varaverpu! Welcome to our sacred celebration.
+        </p>
+
+        <a href="#invitation" class="hero-btn"
+           data-en="View Invitation" data-ta="அழைப்பிதழைக் காண">
+           View Invitation
+        </a>
+
+    </section>
+
+    
+
+<section class="invitation" id="invitation">
+
+    <div class="invitation-card">
+
+        <div class="invitation-ornament">
+            <i class="fa-solid fa-star-of-david"></i>
+        </div>
+
+        <p class="invitation-label"
+   data-en="Invitation"
+   data-ta="அழைப்பிதழ்">
+    Invitation
+</p>
+
+<h2 data-en="Festival Invitation"
+    data-ta="திருவிழா அழைப்பு">
+    Festival Invitation
+</h2>
+        <div class="gold-line"></div>
+
+        <h3 data-en="48th Thiruchendur Kavadi Kattu"
+            data-ta="48-வது திருச்செந்தூர் காவடிக் கட்டு">
+            48th Thiruchendur Kavadi Kattu
+        </h3>
+
+        <p class="invitation-message"
+           data-en="Our printed invitation is being prepared. The official invitation will be available here soon."
+           data-ta="நமது அச்சிடப்பட்ட அழைப்பிதழ் தயாராகிக் கொண்டிருக்கிறது. அதிகாரப்பூர்வ அழைப்பிதழ் விரைவில் இங்கே பதிவேற்றப்படும்.">
+            Our printed invitation is being prepared.
+            The official invitation will be available here soon.
+        </p>
+
+        <div class="invitation-preview">
+            <i class="fa-regular fa-file-pdf"></i>
+
+            <h4 data-en="Printed Invitation"
+                data-ta="அச்சிடப்பட்ட அழைப்பிதழ்">
+                Printed Invitation
+            </h4>
+
+            <p data-en="Coming Soon"
+               data-ta="விரைவில்">
+                Coming Soon
+            </p>
+        </div>
+
+        <div class="invitation-actions">
+
+            <button class="invitation-btn" disabled>
+                <i class="fa-regular fa-eye"></i>
+                <span data-en="View Invitation"
+                      data-ta="அழைப்பிதழைப் பார்க்க">
+                    View Invitation
+                </span>
+            </button>
+
+            <button class="invitation-btn download-btn" disabled>
+                <i class="fa-solid fa-download"></i>
+                <span data-en="Download Invitation"
+                      data-ta="அழைப்பிதழைப் பதிவிறக்க">
+                    Download Invitation
+                </span>
+            </button>
+
+        </div>
+
+        <div class="invitation-bottom">
+            <span data-en="Murugan Thunai"
+                  data-ta="முருகன் துணை">
+                Murugan Thunai
+            </span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="video-banner">
+
+    <video autoplay muted loop playsinline preload="metadata">
+        <source
+            src="https://res.cloudinary.com/t3itsifw/video/upload/v1797410615/kovil.mp4"
+            type="video/mp4">
+    </video>
+
+    <div class="video-overlay">
+        <h2 data-en="Murugan Thunai"
+            data-ta="முருகன் துணை">
+            Murugan Thunai
+        </h2>
+
+        <p data-en="A Divine Celebration"
+           data-ta="அருள்மிகு திருவிழா">
+           A Divine Celebration
+        </p>
+    </div>
+
+</section>
+
+
+
+<!-- CONTACT & DONATION SECTION -->
+<section class="contact-donation" id="contact">
+
+    <div class="contact-heading">
+        <span>CONTACT & DONATION</span>
+
+        <h2 data-en="Contact & Contributions"
+    data-ta="தொடர்புக்கு & வரி செலுத்துதல்">
+    தொடர்புக்கு & வரி செலுத்துதல்
+</h2>
+
+        <p data-en="Your contributions are welcome for the successful celebration of our Kavadi Kattu festival."
+   data-ta="நமது காவடிக்கட்டு விழா சிறப்பாக நடைபெற தங்களால் இயன்ற வரியை செலுத்த அன்புடன் கேட்டுக்கொள்கிறோம்.">
+    நமது காவடிக்கட்டு விழா சிறப்பாக நடைபெற தங்களால் இயன்ற வரியை செலுத்த அன்புடன் கேட்டுக்கொள்கிறோம்.
+</p>
+    </div>
+
+    <div class="donation-subheading">
+        <h3 data-en="Online Payment"
+    data-ta="ஆன்லைன் மூலம் வரி செலுத்துதல்">
+    ஆன்லைன் மூலம் வரி செலுத்துதல்
+</h3>
+
+        <p data-en="Scan the QR code using Google Pay, PhonePe or any UPI application."
+   data-ta="Google Pay, PhonePe அல்லது ஏதேனும் UPI செயலி மூலம் கீழே உள்ள QR Code-ஐ Scan செய்து வரியை செலுத்தலாம்.">
+    Google Pay, PhonePe அல்லது ஏதேனும் UPI செயலி மூலம் கீழே உள்ள QR Code-ஐ Scan செய்து வரியை செலுத்தலாம்.
+</p>
+    </div>
+
+    <div class="donation-grid">
+
+        <!-- PERSON 1 -->
+        <div class="donation-card">
+
+            <div class="qr-container">
+                <img
+                    src="https://res.cloudinary.com/t3itsifw/image/upload/v1797417461/QR2.jpg"
+                    alt="Ahilesh PR UPI QR Code"
+                    class="upi-qr">
+            </div>
+
+            <div class="donation-details">
+
+                <span class="donation-label">UPI PAYMENT</span>
+
+                <h4>Ahilesh PR</h4>
+                <a href="tel:+917708785605" class="contact-phone">
+    <i class="fa-solid fa-phone"></i>
+    7708785605
+</a>
+
+                <p class="upi-id">aswantha568@okicici</p>
+
+                <div class="donation-actions">
+
+                    <button type="button"
+                            class="donation-btn"
+                            data-upi="aswantha568@okicici"
+                            onclick="copyUPI(this)">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copy UPI ID</span>
+                    </button>
+
+                    <a href="https://res.cloudinary.com/t3itsifw/image/upload/v1797417461/QR2.jpg"
+                       target="_blank"
+                       rel="noopener"
+                       class="donation-btn">
+                        <i class="fa-solid fa-download"></i>
+                        <span>View / Download QR</span>
+                    </a>
+
+                </div>
+
+                <p class="scan-note"
+                   data-en="Scan & Pay"
+                   data-ta="Scan செய்து வரி செலுத்தவும்">
+                    Scan & Pay
+                </p>
+
+            </div>
+        </div>
+
+
+        <!-- PERSON 2 -->
+        <div class="donation-card">
+
+            <div class="qr-container">
+                <img
+                    src="https://res.cloudinary.com/t3itsifw/image/upload/v1797417461/QR2.jpg"
+                    alt="Aswanth A UPI QR Code"
+                    class="upi-qr">
+            </div>
+
+            <div class="donation-details">
+
+                <span class="donation-label">UPI PAYMENT</span>
+
+                <h4>Aswanth A</h4>
+                <a href="tel:+918300593880" class="contact-phone">
+    <i class="fa-solid fa-phone"></i>
+    8300593880
+</a>
+                <p class="upi-id">aswantha568@okicici</p>
+
+                <div class="donation-actions">
+
+                    <button type="button"
+                            class="donation-btn"
+                            data-upi="aswantha568@okicici"
+                            onclick="copyUPI(this)">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copy UPI ID</span>
+                    </button>
+
+                    <a href="https://res.cloudinary.com/t3itsifw/image/upload/v1797417461/QR2.jpg"
+                       target="_blank"
+                       rel="noopener"
+                       class="donation-btn">
+                        <i class="fa-solid fa-download"></i>
+                        <span>View / Download QR</span>
+                    </a>
+
+                </div>
+
+                <p class="scan-note"
+                   data-en="Scan & Pay"
+                   data-ta="Scan செய்து வரி செலுத்தவும்">
+                    Scan & Pay
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+    <footer>
+    <p data-en="Murugan Thunai" data-ta="முருகன் துணை">
+        Murugan Thunai
+    </p>
+    <p>© 2027 Kavadi Kattu</p>
+</footer>
+
+    <script src="{% static 'js/script.js' %}"></script>
+
+</body>
+</html>

@@ -4248,72 +4248,116 @@ i {
     }
 }
 
-/* INVITATION PREVIEW VIDEO BACKGROUND */
+/* ==========================================
+   LUXURY ANIMATED INVITATION PREVIEW
+   Murugan Background | Deep Maroon | Antique Gold
+========================================== */
 
 .invitation-card .invitation-preview {
     position: relative;
     isolation: isolate;
     overflow: hidden;
+
     border-color: rgba(232, 196, 119, 0.75);
+
+    background-color: #260711;
+
+    /* Image + Dark Overlay + Golden Shimmer */
+    background-image:
+        linear-gradient(
+            110deg,
+            transparent 90%,
+            rgba(255, 232, 173, 0.12) 45%,
+            rgba(255, 232, 173, 0.22) 50%,
+            transparent 90%
+        ),
+        linear-gradient(
+    rgba(38, 7, 17, 0.25),
+    rgba(38, 7, 17, 0.35)
+),
+        url("https://res.cloudinary.com/t3itsifw/image/upload/v1798320987/WhatsApp_Image_2026-12-27_at_03.03.57.jpg");
+
+    background-size:
+        220% 100%,
+        cover,
+        cover;
+
+    background-position:
+        150% 0,
+        center,
+        center;
+
+    background-repeat: no-repeat;
+
+    animation:
+        invitationLightSweep 5s ease-in-out infinite,
+        invitationBorderGlow 3s ease-in-out infinite;
+
+    transition:
+        transform 0.45s ease,
+        box-shadow 0.45s ease,
+        border-color 0.45s ease;
 }
 
-/* Background video */
-.invitation-preview .invitation-bg-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-    pointer-events: none;
+/* Travelling golden light */
+
+@keyframes invitationLightSweep {
+    0%, 15% {
+        background-position:
+            150% 0,
+            center,
+            center;
+    }
+
+    75%, 100% {
+        background-position:
+            -150% 0,
+            center,
+            center;
+    }
 }
 
-/* Dark overlay */
-.invitation-preview::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: rgba(38, 7, 17, 0.30);
-    pointer-events: none;
+/* Soft animated border glow */
+
+@keyframes invitationBorderGlow {
+    0%, 100% {
+        box-shadow:
+            0 0 5px rgba(232, 196, 119, 0.10),
+            inset 0 0 5px rgba(232, 196, 119, 0.04);
+    }
+
+    50% {
+        box-shadow:
+            0 0 15px rgba(232, 196, 119, 0.28),
+            inset 0 0 10px rgba(232, 196, 119, 0.10);
+    }
 }
 
-/* Moving gold shimmer */
-/* INVITATION VIDEO BACKGROUND */
+/* Floating invitation icon */
 
-.invitation-card .invitation-preview {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    border-color: rgba(232, 196, 119, 0.75);
+.invitation-card .invitation-preview i {
+    display: inline-block;
+    color: var(--gold-light);
+
+    animation: invitationIconFloat 2.8s ease-in-out infinite;
+
+    transition:
+        transform 0.4s ease,
+        filter 0.4s ease;
 }
 
-/* Video */
-.invitation-preview .invitation-bg-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-    pointer-events: none;
+@keyframes invitationIconFloat {
+    0%, 100% {
+        transform: translateY(0);
+        filter: drop-shadow(0 0 2px rgba(232, 196, 119, 0.25));
+    }
+
+    50% {
+        transform: translateY(-5px);
+        filter: drop-shadow(0 0 8px rgba(232, 196, 119, 0.65));
+    }
 }
 
-/* Dark overlay */
-.invitation-preview::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: rgba(38, 7, 17, 0.30);
-    pointer-events: none;
-}
-
-/* Text and icons above video */
-.invitation-preview > :not(.invitation-bg-video) {
-    position: relative;
-    z-index: 2;
-}
 /* Elegant text shimmer */
 
 .invitation-card .invitation-preview h4 {
@@ -4354,12 +4398,8 @@ i {
 
 @media (max-width: 600px) {
     .invitation-card .invitation-preview {
-    animation-duration: 3.5s;
-}
-
-.invitation-card .invitation-preview::after {
-    animation-duration: 6s;
-}
+        animation-duration: 6s, 3.5s;
+    }
 }
 
 /* Accessibility */

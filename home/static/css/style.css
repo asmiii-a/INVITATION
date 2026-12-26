@@ -4279,40 +4279,41 @@ i {
 }
 
 /* Moving gold shimmer */
-.invitation-preview::after {
+/* INVITATION VIDEO BACKGROUND */
+
+.invitation-card .invitation-preview {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: rgba(232, 196, 119, 0.75);
+}
+
+/* Video */
+.invitation-preview .invitation-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Dark overlay */
+.invitation-preview::before {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 1;
+    background: rgba(38, 7, 17, 0.30);
     pointer-events: none;
-
-    background: linear-gradient(
-        110deg,
-        transparent 20%,
-        rgba(255, 232, 173, 0.12) 45%,
-        rgba(255, 232, 173, 0.22) 50%,
-        transparent 75%
-    );
-
-    background-size: 220% 100%;
-    animation: invitationLightSweep 5s ease-in-out infinite;
 }
 
-/* Keep all preview content above video */
+/* Text and icons above video */
 .invitation-preview > :not(.invitation-bg-video) {
     position: relative;
-    z-index: 3;
+    z-index: 2;
 }
-
-@keyframes invitationLightSweep {
-    0%, 15% {
-        background-position: 150% 0;
-    }
-    75%, 100% {
-        background-position: -150% 0;
-    }
-}
-
 /* Elegant text shimmer */
 
 .invitation-card .invitation-preview h4 {

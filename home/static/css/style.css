@@ -423,7 +423,7 @@ nav a.active {
     inset: 10px;
 
     border: 1px solid rgba(232, 196, 119, 0.48);
-    pointer-events: none;
+    
 }
 
 .invitation-card::after {
@@ -448,14 +448,19 @@ nav a.active {
 
     transform: skewX(-20deg);
     animation: cardLightSweep 9s ease-in-out infinite;
-    pointer-events: none;
 }
 
 .invitation-card > * {
     position: relative;
     z-index: 1;
 }
-
+.invitation-actions,
+.invitation-actions .invitation-btn {
+    position: relative;
+    z-index: 2;
+    pointer-events: auto;
+    cursor: pointer;
+}
 .invitation-ornament {
     color: var(--gold);
     font-size: 25px;
@@ -492,6 +497,10 @@ nav a.active {
 }
 
 .invitation-preview {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
     max-width: 330px;
     margin: 35px auto;
     padding: 30px 20px;
@@ -499,7 +508,20 @@ nav a.active {
     border: 1px dashed rgba(232, 196, 119, 0.8);
     border-radius: 8px;
 
-    background: rgba(35, 5, 15, 0.45);
+    background-color: #260711;
+
+    background-image:
+        linear-gradient(
+            rgba(38, 7, 17, 0.48),
+            rgba(38, 7, 17, 0.62)
+        ),
+        url("https://res.cloudinary.com/t3itsifw/image/upload/v1798316837/muruganbg.jpg");
+
+    background-size: cover, cover;
+    background-position: center, center;
+    background-repeat: no-repeat;
+
+    text-align: center;
 }
 
 .invitation-preview i {
@@ -529,18 +551,14 @@ nav a.active {
 
 .invitation-btn {
     padding: 13px 22px;
-
     color: #fff0d1;
     background: linear-gradient(135deg, #702238, #4b1022);
-
     border: 1px solid var(--gold-dark);
     border-radius: 5px;
-
     font-size: 14px;
-    cursor: not-allowed;
-    opacity: 0.7;
+    cursor: pointer;
+    opacity: 1;
 }
-
 .invitation-btn i {
     margin-right: 8px;
 }
@@ -792,8 +810,9 @@ footer {
 }
 
 
+
 /* =========================================================
-   11. NOTICES PAGE - COMMON PAGE SETTINGS
+   11. NOTICES PAGE — MAIN SETTINGS
 ========================================================= */
 
 .notices-body {
@@ -801,56 +820,874 @@ footer {
     background: var(--maroon-dark);
 }
 
-/* Works with the existing .notices-page HTML too */
+.notice-topbar {
+    min-height: 56px;
+    padding: 10px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: linear-gradient(
+        110deg,
+        #260711,
+        #4b1022,
+        #350b18
+    );
+
+    border-bottom: 1px solid rgba(232,196,119,0.45);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+.notice-home-icon {
+    width: 34px;
+    height: 34px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--gold);
+    font-size: 17px;
+    text-decoration: none;
+
+    border: 1px solid rgba(232,196,119,0.4);
+    border-radius: 50%;
+
+    transition: 0.3s ease;
+}
+
+.notice-home-icon:hover {
+    color: var(--maroon-dark);
+    background: var(--gold);
+}
+
+.notice-topbar .language {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.notice-topbar .language button {
+    min-width: 55px;
+    padding: 5px 9px;
+
+    color: var(--gold-light);
+    background: rgba(255,255,255,0.035);
+
+    border: 1px solid rgba(232,196,119,0.55);
+    border-radius: 5px;
+
+    font-size: 10px;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.notice-topbar .language button:hover,
+.notice-topbar .language button.active {
+    color: var(--maroon-dark);
+    background: var(--gold);
+    border-color: var(--gold-light);
+}
+
+
+/* =========================================================
+   12. NOTICES PAGE HEADING
+========================================================= */
 
 .notices-page {
     width: 100%;
     max-width: 850px;
 
     margin: 0 auto;
-    padding: 18px 12px 28px;
+    padding: 23px 16px 32px;
 
     background: transparent;
 }
 
-/* Notices heading */
-
 .notices-heading {
     text-align: center;
-    margin-bottom: 17px;
+    margin-bottom: 23px;
+
+    animation: noticeHeadingReveal 0.8s ease both;
 }
 
 .notices-om {
     display: block;
     color: var(--gold);
-    font-size: 25px;
-    margin-bottom: 4px;
+    font-size: 28px;
+    margin-bottom: 5px;
+
+    text-shadow: 0 0 12px rgba(232,196,119,0.3);
 }
 
 .notices-heading p {
     color: var(--text-light);
     font-size: 13px;
     line-height: 1.6;
+    letter-spacing: 0.6px;
 }
 
 .notices-heading h1 {
     color: var(--gold-light);
-    font-size: 25px;
+    font-size: 29px;
     line-height: 1.4;
-    margin-top: 5px;
+    margin-top: 6px;
+
+    text-shadow: 0 2px 10px rgba(232,196,119,0.18);
 }
 
 .notices-heading h1::after {
     content: "";
     display: block;
 
-    width: 65px;
+    width: 75px;
     height: 2px;
 
-    margin: 8px auto 0;
+    margin: 9px auto 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--gold),
+        transparent
+    );
+}
+
+
+/* =========================================================
+   13. ORIGINAL WOODEN CHALKBOARD
+========================================================= */
+
+.chalk-board {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    margin: 0 auto 20px;
+    padding: 21px 20px;
+
+    background:
+        repeating-linear-gradient(
+            3deg,
+            rgba(255,255,255,0.018) 0px,
+            rgba(255,255,255,0.018) 1px,
+            transparent 1px,
+            transparent 6px
+        ),
+        radial-gradient(
+            ellipse at center,
+            #12523d 0%,
+            #0b4937 55%,
+            #073426 100%
+        );
+
+    border: 9px solid #805025;
+    border-radius: 5px;
+
+    outline: 1px solid rgba(232,196,119,0.7);
+    outline-offset: 3px;
+
+    box-shadow:
+        inset 0 0 0 2px rgba(232,196,119,0.42),
+        inset 0 0 22px rgba(0,0,0,0.4),
+        0 8px 20px rgba(0,0,0,0.42),
+        0 2px 0 #3d2514;
+
+    animation: noticeBoardReveal 0.8s ease both;
+
+    transition: box-shadow 0.35s ease;
+}
+
+.chalk-board::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+
+    border: 1px solid rgba(255,232,173,0.16);
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+.chalk-board-title {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    text-align: center;
+
+    padding-bottom: 12px;
+    margin-bottom: 17px;
+
+    border-bottom: 1px dashed rgba(255,232,173,0.42);
+}
+
+.chalk-board-title i {
+    color: var(--gold);
+    font-size: 17px;
+}
+
+.chalk-board-title h2 {
+    color: var(--gold-light);
+    font-size: 20px;
+    line-height: 1.5;
+    letter-spacing: 0.4px;
+    margin: 0;
+}
+
+
+/* =========================================================
+   14. MURUGAN DETAILS BOARD
+========================================================= */
+
+.murugan-compact-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0,1fr));
+    gap: 11px;
+}
+
+.murugan-row {
+    min-width: 0;
+    padding: 13px 9px;
+
+    text-align: center;
+
+    border: 1px dashed rgba(255,232,173,0.4);
+    border-radius: 4px;
+
+    background: rgba(0,0,0,0.13);
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.murugan-info {
+    min-width: 0;
+    text-align: center;
+}
+
+.murugan-info h3 {
+    color: var(--gold-light);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 5px;
+}
+
+.murugan-info p {
+    color: #fff4df;
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   15. PROGRAMME COMMITTEE BOARD
+========================================================= */
+
+.committee-compact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 11px;
+}
+
+.committee-compact-item {
+    min-width: 0;
+    padding: 13px 9px;
+
+    text-align: center;
+
+    border: 1px dashed rgba(255,232,173,0.4);
+    border-radius: 4px;
+
+    background: rgba(0,0,0,0.13);
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.committee-compact-item h3 {
+    color: var(--gold);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 7px;
+}
+
+.committee-compact-item p {
+    color: #fff4df;
+    font-size: 12px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   16. COMMITTEE MEMBERS BOARD
+========================================================= */
+
+.member-compact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 9px 12px;
+}
+
+.member-compact-grid p {
+    min-width: 0;
+
+    padding: 9px 7px;
+
+    color: #fff4df;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: center;
+
+    border: 1px dashed rgba(255,232,173,0.35);
+    border-radius: 4px;
+
+    background: rgba(0,0,0,0.12);
+
+    overflow-wrap: anywhere;
+    transition: background 0.3s ease;
+}
+
+
+/* =========================================================
+   17. COMMITTEE SIGNATURE
+========================================================= */
+
+.committee-signoff {
+    text-align: center;
+
+    margin-top: 20px;
+    padding-top: 14px;
+
+    border-top: 1px dashed rgba(255,232,173,0.4);
+}
+
+.committee-signoff p {
+    color: #e8d9b8;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.committee-signoff h3 {
+    color: var(--gold-light);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   18. OLD NOTICE HTML COMPATIBILITY
+========================================================= */
+
+.notice-board {
+    position: relative;
+
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 22px 17px;
+
+    background:
+        repeating-linear-gradient(
+            5deg,
+            #173c2e 0px,
+            #173c2e 3px,
+            #193729 4px,
+            #142f25 7px
+        );
+
+    border: 7px solid var(--wood);
+    border-radius: 8px;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,0.5),
+        inset 0 0 18px rgba(0,0,0,0.4),
+        0 0 0 2px #b17b39;
+}
+
+.board-top-decoration {
+    text-align: center;
+    color: var(--gold);
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.board-subtitle {
+    text-align: center;
+    color: var(--text-light);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.notice-board > h1 {
+    text-align: center;
+    color: var(--gold-light);
+    font-size: 26px;
+    margin: 7px 0;
+}
+
+.chalk-line {
+    width: 70px;
+    height: 2px;
+    margin: 9px auto 20px;
     background: var(--gold);
 }
 
+.board-section {
+    margin-bottom: 18px;
+}
+
+.board-section > h2 {
+    color: var(--gold-light);
+    font-size: 18px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.board-section > h2 i {
+    color: var(--gold);
+    margin-right: 5px;
+}
+
+.murugan-notice {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.murugan-person {
+    min-width: 0;
+    padding: 10px 8px;
+
+    text-align: center;
+
+    border: 1px dashed rgba(255,255,255,0.4);
+    border-radius: 6px;
+
+    background: rgba(0,0,0,0.12);
+}
+
+.person-number {
+    display: block;
+    color: var(--gold);
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.murugan-person h3 {
+    color: var(--gold-light);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.person-name {
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.father-name {
+    color: #e6e0d3;
+    font-size: 11px;
+    margin-top: 1px;
+}
+
+.committee-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 8px;
+}
+
+.committee-item {
+    min-width: 0;
+    padding: 10px 6px;
+
+    text-align: center;
+
+    border: 1px dashed rgba(255,255,255,0.35);
+    border-radius: 6px;
+
+    background: rgba(0,0,0,0.12);
+}
+
+.committee-item h3 {
+    color: var(--gold-light);
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.committee-item p {
+    color: #fff8e9;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.members-item {
+    grid-column: 1 / -1;
+}
+
+.members-list {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 5px 8px;
+}
+
+.board-footer {
+    text-align: center;
+    margin-top: 15px;
+    color: #fff4df;
+    line-height: 1.7;
+}
+
+.board-footer h3 {
+    color: var(--gold-light);
+    font-size: 17px;
+}
+
+.board-footer span {
+    display: inline-block;
+    color: var(--gold);
+    margin-top: 5px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   19. NOTICES ANIMATIONS
+========================================================= */
+
+@keyframes noticeHeadingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes noticeBoardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   20. TABLET VIEW
+========================================================= */
+
+@media (min-width: 701px) {
+
+    .notices-page {
+        padding: 27px 20px 38px;
+    }
+
+    .chalk-board {
+        padding: 20px 23px;
+    }
+
+    .murugan-compact-list {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .committee-compact-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .member-compact-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+
+/* =========================================================
+   21. MOBILE VIEW — COMPACT PREMIUM BOARDS
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .notice-topbar {
+        min-height: 49px;
+        padding: 7px 11px;
+    }
+
+    .notice-home-icon {
+        width: 31px;
+        height: 31px;
+        font-size: 14px;
+    }
+
+    .notice-topbar .language {
+        gap: 5px;
+    }
+
+    .notice-topbar .language button {
+        min-width: 49px;
+        padding: 5px 7px;
+        font-size: 10px;
+    }
+
+    .notices-page {
+        padding: 14px 10px 23px;
+    }
+
+    .notices-heading {
+        margin-bottom: 17px;
+    }
+
+    .notices-om {
+        font-size: 22px;
+        margin-bottom: 3px;
+    }
+
+    .notices-heading p {
+        font-size: 11px;
+        letter-spacing: 0.3px;
+    }
+
+    .notices-heading h1 {
+        font-size: 24px;
+        margin-top: 4px;
+    }
+
+    /* Original wooden frame remains visible */
+
+    .chalk-board {
+        padding: 14px 10px;
+        margin-bottom: 15px;
+
+        border-width: 6px;
+        border-radius: 5px;
+
+        outline-offset: 2px;
+    }
+
+    .chalk-board::before {
+        inset: 5px;
+    }
+
+    .chalk-board-title {
+        gap: 7px;
+        padding-bottom: 9px;
+        margin-bottom: 11px;
+    }
+
+    .chalk-board-title i {
+        font-size: 13px;
+    }
+
+    .chalk-board-title h2 {
+        font-size: 16px;
+        line-height: 1.45;
+    }
+
+    /* Murugan board */
+
+    .murugan-compact-list {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .murugan-row {
+        padding: 9px 7px;
+    }
+
+    .murugan-info h3 {
+        font-size: 12px;
+        margin-bottom: 3px;
+    }
+
+    .murugan-info p {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    /* Committee board */
+
+    .committee-compact-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 7px;
+    }
+
+    .committee-compact-item {
+        padding: 9px 5px;
+    }
+
+    .committee-compact-item h3 {
+        font-size: 12px;
+        margin-bottom: 4px;
+    }
+
+    .committee-compact-item p {
+        font-size: 10.5px;
+        line-height: 1.6;
+    }
+
+    /* Members board */
+
+    .member-compact-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 7px;
+    }
+
+    .member-compact-grid p {
+        padding: 8px 4px;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .committee-signoff {
+        margin-top: 13px;
+        padding-top: 10px;
+    }
+
+    .committee-signoff p {
+        font-size: 11px;
+    }
+
+    .committee-signoff h3 {
+        font-size: 14px;
+    }
+
+    /* Old notice layout */
+
+    .notice-board {
+        padding: 17px 10px;
+        border-width: 5px;
+    }
+
+    .notice-board > h1 {
+        font-size: 23px;
+    }
+
+    .board-section {
+        margin-bottom: 15px;
+    }
+
+    .board-section > h2 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .committee-grid {
+        gap: 6px;
+    }
+
+    .committee-item {
+        padding: 8px 4px;
+    }
+
+    .committee-item h3 {
+        font-size: 11px;
+    }
+
+    .committee-item p {
+        font-size: 10px;
+    }
+
+    .members-list {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    /* Keep touch devices clean */
+
+    .chalk-board:hover {
+        transform: none;
+    }
+}
+
+
+/* =========================================================
+   22. EXTRA SMALL MOBILE
+========================================================= */
+
+@media (max-width: 380px) {
+
+    .notices-page {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+
+    .notices-heading p {
+        font-size: 10px;
+    }
+
+    .notices-heading h1 {
+        font-size: 22px;
+    }
+
+    .chalk-board {
+        padding: 12px 8px;
+        border-width: 5px;
+    }
+
+    .chalk-board-title h2 {
+        font-size: 14px;
+    }
+
+    .committee-compact-item {
+        padding: 8px 4px;
+    }
+
+    .committee-compact-item h3 {
+        font-size: 11px;
+    }
+
+    .committee-compact-item p {
+        font-size: 10px;
+    }
+
+    .member-compact-grid p {
+        font-size: 10px;
+        padding: 7px 3px;
+    }
+
+    .notice-topbar .language button {
+        min-width: 47px;
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+}
+
+
+/* =========================================================
+   23. ACCESSIBILITY — REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
 
 /* =========================================================
    12. NOTICES PAGE - COMPACT HEADER
@@ -2291,5 +3128,1246 @@ body:has(.notices-page) .navbar .language button,
 
     .murugan-info p {
         font-size: 14px;
+    }
+}
+
+/* =========================================================
+   KAVADI KATTU - CINEMATIC ANIMATION UPGRADE
+   Existing colours and layout preserved
+========================================================= */
+
+/* Smooth page movement */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 25px;
+}
+
+/* Cinematic navbar */
+.navbar,
+.notice-topbar {
+    animation: navbarReveal 1s ease both;
+    backdrop-filter: blur(12px);
+}
+
+/* Navigation hover animation */
+nav a {
+    position: relative;
+    transition: color .35s ease, text-shadow .35s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+    transition: width .35s ease, left .35s ease;
+}
+
+nav a:hover::after,
+nav a.active::after {
+    width: 100%;
+    left: 0;
+}
+
+/* Hero cinematic entrance */
+.hero {
+    animation: heroBackground 18s ease infinite;
+}
+
+.murugan-image {
+    animation:
+        muruganFloat 5s ease-in-out infinite,
+        muruganGlow 4s ease-in-out infinite alternate;
+    transition: transform .6s ease;
+}
+
+.murugan-image:hover {
+    transform: scale(1.06) rotate(3deg);
+}
+
+.hero .mantra {
+    animation: fadeUp 1s .2s both;
+}
+
+.hero h1 {
+    animation: fadeUp 1s .4s both;
+}
+
+.hero .gold-line {
+    animation: goldLineExpand 1.3s .5s both;
+}
+
+.hero h2 {
+    animation: fadeUp 1s .65s both;
+}
+
+.hero h3 {
+    animation: fadeUp 1s .8s both;
+}
+
+.hero .welcome {
+    animation: fadeUp 1s 1s both;
+}
+
+.hero-btn {
+    position: relative;
+    overflow: hidden;
+    animation: fadeUp 1s 1.2s both;
+}
+
+.hero-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.4),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left .7s ease;
+}
+
+.hero-btn:hover::before {
+    left: 150%;
+}
+
+/* Video cinematic overlay */
+.video-banner video {
+    transform: scale(1.04);
+    transition: transform 8s ease;
+}
+
+.video-banner:hover video {
+    transform: scale(1.1);
+}
+
+.video-overlay {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(35,8,15,.12),
+            rgba(35,8,15,.48)
+        );
+}
+
+.video-overlay h2 {
+    animation: fadeUp 1.2s ease both;
+}
+
+.video-overlay p {
+    animation: fadeUp 1.2s .3s ease both;
+}
+
+/* Invitation premium reveal */
+.invitation-card {
+    transform-style: preserve-3d;
+    transition:
+        transform .6s ease,
+        box-shadow .6s ease;
+}
+
+.invitation-card:hover {
+    transform: translateY(-7px);
+    box-shadow:
+        0 25px 55px rgba(10,0,4,.5),
+        0 0 35px rgba(232,196,119,.28),
+        inset 0 0 35px rgba(0,0,0,.16);
+}
+
+.invitation-ornament {
+    animation: ornamentFloat 4s ease-in-out infinite;
+}
+
+.invitation-preview {
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease,
+        border-color .4s ease;
+}
+
+.invitation-preview:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--gold-light);
+    box-shadow: 0 12px 28px rgba(0,0,0,.3);
+}
+
+/* Donation cards */
+.donation-card {
+    position: relative;
+    overflow: hidden;
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease,
+        border-color .4s ease;
+}
+
+.donation-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(232,196,119,.1),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left .8s ease;
+    pointer-events: none;
+}
+
+.donation-card:hover::before {
+    left: 150%;
+}
+
+.donation-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold-light);
+    box-shadow: 0 16px 35px rgba(0,0,0,.4);
+}
+
+.qr-container {
+    transition: transform .4s ease;
+}
+
+.donation-card:hover .qr-container {
+    transform: scale(1.04);
+}
+
+/* Notices page entrance */
+.notices-heading {
+    animation: fadeUp .9s ease both;
+}
+
+.chalk-board,
+.notice-board {
+    animation: boardReveal .9s ease both;
+    transition:
+        transform .4s ease,
+        box-shadow .4s ease;
+}
+
+.chalk-board:hover,
+.notice-board:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.45),
+        inset 0 0 18px rgba(0,0,0,.35);
+}
+
+.chalk-board-title i {
+    animation: ornamentFloat 4s ease-in-out infinite;
+}
+
+.murugan-row,
+.committee-compact-item,
+.member-compact-grid p,
+.committee-item {
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        border-color .3s ease;
+}
+
+.murugan-row:hover,
+.committee-compact-item:hover,
+.member-compact-grid p:hover,
+.committee-item:hover {
+    transform: translateY(-3px);
+    background: rgba(0,0,0,.2);
+    border-color: var(--gold);
+}
+
+/* Footer */
+footer {
+    overflow: hidden;
+}
+
+footer p {
+    animation: fadeUp 1s ease both;
+}
+
+/* Animation keyframes */
+@keyframes navbarReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes muruganFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes muruganGlow {
+    from {
+        box-shadow: 0 0 18px rgba(232,196,119,.25);
+    }
+    to {
+        box-shadow:
+            0 0 35px rgba(232,196,119,.6),
+            0 0 65px rgba(232,196,119,.15);
+    }
+}
+
+@keyframes goldLineExpand {
+    from {
+        opacity: 0;
+        width: 0;
+    }
+    to {
+        opacity: 1;
+        width: 120px;
+    }
+}
+
+@keyframes ornamentFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes boardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes heroBackground {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* Mobile performance and sizing */
+@media (max-width: 700px) {
+    .murugan-image {
+        animation:
+            muruganFloat 6s ease-in-out infinite,
+            muruganGlow 5s ease-in-out infinite alternate;
+    }
+
+    .video-banner video {
+        transform: none;
+    }
+
+    .donation-card:hover,
+    .chalk-board:hover,
+    .notice-board:hover {
+        transform: none;
+    }
+
+    .invitation-card:hover {
+        transform: none;
+    }
+
+    nav a::after {
+        bottom: -4px;
+    }
+}
+
+/* Touch devices: avoid hover-only effects */
+@media (hover: none) {
+    .donation-card:hover,
+    .chalk-board:hover,
+    .notice-board:hover,
+    .invitation-card:hover {
+        transform: none;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+/* ==========================================
+   NOTICES PAGE - COMPACT MOBILE VIEW
+========================================== */
+
+@media (max-width: 480px) {
+
+    /* Language buttons - compact size */
+    .notice-topbar .language {
+        gap: 5px !important;
+    }
+
+    .notice-topbar .language button {
+        padding: 4px 8px !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+        min-height: 23px !important;
+        border-radius: 6px !important;
+    }
+
+    /* Notice board outer spacing */
+    .chalk-board {
+        width: calc(100% - 20px) !important;
+        margin: 11px auto !important;
+        padding: 7px !important;
+    }
+
+    /* Board headings */
+    .chalk-board h2 {
+        font-size: 14px !important;
+        margin: 4px 0 7px !important;
+        padding-bottom: 5px !important;
+        line-height: 1.35 !important;
+    }
+
+    /* Murugan details */
+    .murugan-compact-list {
+        gap: 5px !important;
+    }
+
+    .murugan-row {
+        padding: 7px 5px !important;
+        margin: 5px 0 !important;
+        min-height: 0 !important;
+    }
+
+    .murugan-row h3,
+    .murugan-row h4,
+    .murugan-row p,
+    .murugan-row strong,
+    .murugan-row span {
+        line-height: 1.35 !important;
+        margin-bottom: 3px !important;
+    }
+
+    /* Committee details */
+    .committee-compact-grid {
+        gap: 5px !important;
+    }
+
+    .committee-compact-item {
+        padding: 6px 5px !important;
+        min-height: 0 !important;
+    }
+
+    .member-compact-grid {
+        gap: 5px !important;
+    }
+
+    .member-compact-grid p {
+        padding: 6px 4px !important;
+        margin: 0 !important;
+        line-height: 1.3 !important;
+    }
+
+    /* General board text spacing */
+    .chalk-board p {
+        margin-top: 3px !important;
+        margin-bottom: 4px !important;
+    }
+}
+.navbar .language button,
+.notice-topbar .language button,
+.notice-language button,
+.notice-topbar .notice-language button {
+    width: 32px !important;
+    min-width: 32px !important;
+    max-width: 32px !important;
+
+    height: 17px !important;
+    min-height: 17px !important;
+    max-height: 17px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    font-size: 7px !important;
+    line-height: 1 !important;
+    font-weight: 600 !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    white-space: nowrap !important;
+    flex: 0 0 32px !important;
+    box-sizing: border-box !important;
+}
+
+/* ==========================================
+   PREMIUM MAROON & ANTIQUE GOLD NAVBAR
+========================================== */
+
+.navbar {
+    background: linear-gradient(
+        110deg,
+        #260711 0%,
+        #4b1022 50%,
+        #350b18 100%
+    ) !important;
+
+    border-bottom: 1px solid rgba(232, 196, 119, 0.65);
+    box-shadow:
+        0 5px 25px rgba(20, 3, 9, 0.4),
+        0 1px 8px rgba(232, 196, 119, 0.08);
+}
+
+/* Logo */
+.navbar .logo {
+    color: #e8c477 !important;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 12px rgba(232, 196, 119, 0.2);
+}
+
+.navbar .logo span {
+    color: #ffe8ad !important;
+}
+
+/* Navigation links */
+.navbar nav a {
+    position: relative;
+    color: #f5e5c5 !important;
+    font-weight: 500;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Gold underline */
+.navbar nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ad7d35, #ffe8ad);
+    transition: width 0.3s ease;
+    border-radius: 5px;
+}
+
+.navbar nav a:hover::after,
+.navbar nav a.active::after {
+    width: 100%;
+}
+
+/* Hover and active */
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #ffe8ad !important;
+    text-shadow: 0 0 10px rgba(232, 196, 119, 0.35);
+}
+
+/* Language separator */
+.navbar .language > span {
+    color: rgba(232, 196, 119, 0.65);
+}
+
+/* Language buttons - preserve compact size */
+.navbar .language button {
+    color: #ffe8ad !important;
+    background: rgba(255, 255, 255, 0.035) !important;
+    border: 1px solid rgba(232, 196, 119, 0.55) !important;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.navbar .language button:hover,
+.navbar .language button:focus {
+    color: #260711 !important;
+    background: #e8c477 !important;
+    border-color: #ffe8ad !important;
+    outline: none;
+}
+/* Murugan Image - Full Circle Fill */
+.murugan-image {
+    overflow: hidden;
+    border-radius: 50%;
+}
+
+.murugan-image img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+/* Murugan Image - Full Circle Fill */
+.murugan-image {
+    padding: 0 !important;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    box-sizing: border-box;
+}
+
+.murugan-image img {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+}
+
+/* ==========================================
+   CONTACT & DONATION — MOBILE ALIGNMENT
+   Existing CSS preserved
+========================================== */
+
+@media (max-width: 700px) {
+
+    .contact-donation {
+        padding: 32px 12px;
+    }
+
+    .contact-heading {
+        margin-bottom: 22px;
+    }
+
+    .contact-heading > span {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .contact-heading h2 {
+        font-size: 22px;
+        line-height: 1.4;
+        margin: 9px 0;
+    }
+
+    .contact-heading p {
+        font-size: 12px;
+        line-height: 1.7;
+        max-width: 420px;
+        margin: auto;
+    }
+
+    .donation-subheading {
+        margin-bottom: 18px;
+    }
+
+    .donation-subheading h3 {
+        font-size: 17px;
+        line-height: 1.4;
+        margin-bottom: 7px;
+    }
+
+    .donation-subheading p {
+        font-size: 11px;
+        line-height: 1.7;
+        max-width: 400px;
+        margin: auto;
+    }
+
+    .donation-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        max-width: 480px;
+        margin: auto;
+    }
+
+    .donation-card {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 10px;
+        text-align: left;
+    }
+
+    .qr-container {
+        flex: 0 0 86px;
+        width: 86px;
+        padding: 5px;
+    }
+
+    .upi-qr {
+        width: 100%;
+        display: block;
+    }
+
+    .donation-details {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .donation-label {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .donation-details h4 {
+        font-size: 16px;
+        line-height: 1.4;
+        margin: 5px 0;
+    }
+
+    .contact-phone {
+        font-size: 13px;
+        margin: 3px 0 7px;
+    }
+
+    .upi-id {
+        font-size: 10px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+        margin-bottom: 9px;
+    }
+
+    .donation-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .donation-actions .donation-btn {
+        min-height: 30px;
+        padding: 6px 8px;
+        font-size: 9px;
+        line-height: 1.3;
+    }
+
+    .donation-actions .donation-btn i {
+        font-size: 9px;
+    }
+
+    .scan-note {
+        font-size: 10px;
+        margin-top: 8px;
+    }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+    .donation-card {
+        gap: 9px;
+        padding: 10px 8px;
+    }
+
+    .qr-container {
+        flex-basis: 76px;
+        width: 76px;
+    }
+
+    .donation-details h4 {
+        font-size: 15px;
+    }
+
+    .contact-phone {
+        font-size: 12px;
+    }
+
+    .upi-id {
+        font-size: 9px;
+    }
+
+    .donation-actions .donation-btn {
+        padding: 5px 6px;
+        font-size: 8px;
+    }
+}
+/* ==========================================
+   HIGH QUALITY WEBSITE RENDERING
+========================================== */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    image-rendering: auto;
+}
+
+svg,
+i {
+    shape-rendering: geometricPrecision;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   PREMIUM COMPACT UPI TOAST
+   Deep Maroon + Antique Gold
+========================================== */
+
+.copy-toast {
+    position: fixed;
+    bottom: 55px;
+    left: 50%;
+    transform: translate(-50%, 12px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: max-content;
+    max-width: calc(100% - 36px);
+
+    padding: 8px 11px;
+
+    background: linear-gradient(
+        135deg,
+        #260711,
+        #4B1022
+    );
+
+    color: #F5E8CC;
+
+    border: 1px solid rgba(201, 164, 94, 0.55);
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.15px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+    opacity: 0;
+    visibility: hidden;
+    z-index: 9999;
+
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+}
+
+/* Success Icon */
+
+.copy-toast i {
+    color: #E2BE72;
+    font-size: 13px;
+}
+
+/* Notification Visible */
+
+.copy-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+/* Mobile View */
+
+@media (max-width: 576px) {
+    .copy-toast {
+        bottom: 50px;
+        padding: 7px 10px;
+        gap: 5px;
+        font-size: 10.5px;
+        border-radius: 6px;
+    }
+
+    .copy-toast i {
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   INVITATION BUTTONS — FINAL FIX
+   Deep Maroon + Antique Gold
+========================================== */
+
+.invitation-card::before,
+.invitation-card::after {
+    pointer-events: none !important;
+}
+
+.invitation-actions {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 22px;
+    pointer-events: auto !important;
+}
+
+.invitation-actions a.invitation-btn {
+    position: relative;
+    z-index: 6;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 11px 19px;
+
+    color: var(--cream) !important;
+    background: linear-gradient(135deg, #702238, #4b1022) !important;
+
+    border: 1px solid var(--gold-dark);
+    border-radius: 5px;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-decoration: none !important;
+
+    cursor: pointer !important;
+    pointer-events: auto !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.invitation-actions a.invitation-btn i {
+    margin: 0;
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.invitation-actions a.invitation-btn:hover {
+    color: var(--gold-light) !important;
+    background: linear-gradient(135deg, #812d42, #581326) !important;
+
+    border-color: var(--gold-light);
+    text-decoration: none !important;
+
+    cursor: pointer !important;
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
+}
+
+.invitation-actions a.invitation-btn:focus,
+.invitation-actions a.invitation-btn:focus-visible,
+.invitation-actions a.invitation-btn:active {
+    color: var(--cream) !important;
+    text-decoration: none !important;
+
+    outline: none !important;
+    box-shadow: none;
+
+    cursor: pointer !important;
+}
+
+/* Mobile */
+@media (max-width: 700px) {
+    .invitation-actions {
+        gap: 7px;
+        margin-top: 11px;
+    }
+
+    .invitation-actions a.invitation-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .invitation-actions a.invitation-btn i {
+        font-size: 11px;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .invitation-actions a.invitation-btn {
+        transition: none;
+    }
+}
+
+/* ==========================================
+   INVITATION — PREMIUM ENHANCEMENTS
+   Add-on CSS | Existing styles preserved
+========================================== */
+
+/* 4. Premium Button Effects */
+
+.invitation-actions .invitation-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    cursor: pointer !important;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease !important;
+}
+
+.invitation-actions .invitation-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 232, 173, 0.25),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.invitation-actions .invitation-btn:hover::before {
+    left: 150%;
+}
+
+.invitation-actions .invitation-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-light);
+    box-shadow: 0 6px 18px rgba(232, 196, 119, 0.2);
+}
+
+.invitation-actions .invitation-btn:active {
+    transform: translateY(0) scale(0.97);
+}
+
+/* 5. Scroll Reveal */
+
+.invitation-card {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+.invitation-card.invitation-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 6. Compact Mobile Layout */
+
+@media (max-width: 600px) {
+    .invitation-actions {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .invitation-actions .invitation-btn {
+        padding: 8px 12px;
+        font-size: 11px;
+        gap: 5px;
+    }
+
+    .invitation-actions .invitation-btn i {
+        font-size: 11px;
+    }
+
+    .invitation-actions .invitation-btn:hover {
+        transform: translateY(-1px);
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .invitation-card,
+    .invitation-actions .invitation-btn {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .invitation-actions .invitation-btn::before {
+        display: none;
+    }
+}
+
+/* INVITATION PREVIEW VIDEO BACKGROUND */
+
+.invitation-card .invitation-preview {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-color: rgba(232, 196, 119, 0.75);
+}
+
+/* Background video */
+.invitation-preview .invitation-bg-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Dark overlay */
+.invitation-preview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(38, 7, 17, 0.30);
+    pointer-events: none;
+}
+
+/* Moving gold shimmer */
+.invitation-preview::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    background: linear-gradient(
+        110deg,
+        transparent 20%,
+        rgba(255, 232, 173, 0.12) 45%,
+        rgba(255, 232, 173, 0.22) 50%,
+        transparent 75%
+    );
+
+    background-size: 220% 100%;
+    animation: invitationLightSweep 5s ease-in-out infinite;
+}
+
+/* Keep all preview content above video */
+.invitation-preview > :not(.invitation-bg-video) {
+    position: relative;
+    z-index: 3;
+}
+
+@keyframes invitationLightSweep {
+    0%, 15% {
+        background-position: 150% 0;
+    }
+    75%, 100% {
+        background-position: -150% 0;
+    }
+}
+
+/* Elegant text shimmer */
+
+.invitation-card .invitation-preview h4 {
+    animation: invitationTextGlow 3.5s ease-in-out infinite;
+}
+
+@keyframes invitationTextGlow {
+    0%, 100% {
+        text-shadow: 0 0 2px rgba(232, 196, 119, 0.15);
+    }
+
+    50% {
+        text-shadow:
+            0 0 7px rgba(232, 196, 119, 0.45),
+            0 0 14px rgba(232, 196, 119, 0.15);
+    }
+}
+
+/* Interactive hover */
+
+@media (hover: hover) {
+    .invitation-card .invitation-preview:hover {
+        transform: translateY(-4px);
+        border-color: var(--gold-light);
+
+        box-shadow:
+            0 8px 22px rgba(0, 0, 0, 0.25),
+            0 0 18px rgba(232, 196, 119, 0.22);
+    }
+
+    .invitation-card .invitation-preview:hover i {
+        transform: scale(1.12);
+        filter: drop-shadow(0 0 10px rgba(255, 232, 173, 0.8));
+    }
+}
+
+/* Mobile compact */
+
+@media (max-width: 600px) {
+    .invitation-card .invitation-preview {
+    animation-duration: 3.5s;
+}
+
+.invitation-card .invitation-preview::after {
+    animation-duration: 6s;
+}
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .invitation-card .invitation-preview,
+    .invitation-card .invitation-preview i,
+    .invitation-card .invitation-preview h4 {
+        animation: none !important;
+        transition: none !important;
     }
 }

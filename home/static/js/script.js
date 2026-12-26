@@ -382,16 +382,183 @@ document.addEventListener("DOMContentLoaded", function() {
 
 });
 
+
+let toastTimer;
+
+function showCopyToast(message) {
+
+    const toast = document.getElementById("copyToast");
+    const toastMessage = document.getElementById("toastMessage");
+
+    if (!toast || !toastMessage) return;
+
+    toastMessage.textContent = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+
 function copyUPI(button) {
 
     const upiID = button.getAttribute("data-upi");
 
     navigator.clipboard.writeText(upiID)
         .then(function () {
-            alert("UPI ID copied successfully!");
+            showCopyToast("UPI ID Copied Successfully!");
         })
         .catch(function () {
-            alert("Unable to copy UPI ID.");
+            showCopyToast("Unable to copy UPI ID.");
         });
 
 }
+
+
+/* ==========================================
+   KAVADI KATTU - SCROLL REVEAL ANIMATIONS
+   Add this code at the END of script.js
+========================================== */
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    // Respect reduced motion preference
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    // Add animation styles dynamically
+    if (!document.getElementById("kk-scroll-animation-style")) {
+
+        const style = document.createElement("style");
+        style.id = "kk-scroll-animation-style";
+
+        style.textContent = `
+            .kk-scroll-reveal {
+                opacity: 0;
+                transform: translateY(38px);
+                transition:
+                    opacity 0.9s ease,
+                    transform 0.9s cubic-bezier(.2,.7,.2,1);
+                transition-delay: var(--kk-delay, 0ms);
+            }
+
+            .kk-scroll-reveal.kk-visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            @media (max-width: 768px) {
+                .kk-scroll-reveal {
+                    transform: translateY(22px);
+                    transition-duration: 0.7s;
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+    }
+
+    // Elements to animate while scrolling
+    const revealElements = document.querySelectorAll(`
+        .video-banner,
+        .contact-heading,
+        .donation-subheading,
+        .donation-card,
+        .chalk-board,
+        .notice-board,
+        .notices-heading,
+        .committee-signoff,
+        .invitation-preview,
+        .committee-compact-item,
+        .member-compact-grid p,
+        .murugan-row
+    `);
+
+    revealElements.forEach(function (element, index) {
+
+        element.classList.add("kk-scroll-reveal");
+
+        // Small stagger effect
+        element.style.setProperty(
+            "--kk-delay",
+            (index % 4) * 100 + "ms"
+        );
+
+    });
+
+    // Scroll observer
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(function (entries) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("kk-visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        });
+
+        revealElements.forEach(function (element) {
+            observer.observe(element);
+        });
+
+    } else {
+
+        revealElements.forEach(function (element) {
+            element.classList.add("kk-visible");
+        });
+
+    }
+
+});
+
+/* ==========================================
+   INVITATION SCROLL REVEAL
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+    const invitationCard = document.querySelector(
+        ".invitation-card"
+    );
+
+    if (!invitationCard) return;
+
+    if (!("IntersectionObserver" in window)) {
+        invitationCard.classList.add("invitation-visible");
+        return;
+    }
+
+    const invitationObserver = new IntersectionObserver(
+        (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add(
+                        "invitation-visible"
+                    );
+
+                    observer.unobserve(entry.target);
+                }
+            });
+        },
+        {
+            threshold: 0.15
+        }
+    );
+
+    invitationObserver.observe(invitationCard);
+});

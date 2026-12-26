@@ -5,11 +5,122 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Kavadi Kattu | Murugan Thunai</title>
+    <title>Devotional Invitation | HOME</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+
+/* ==========================================
+   DONATION PHONE ICON - PREMIUM ANIMATION
+   Deep Maroon + Antique Gold
+========================================== */
+
+.donation-card .contact-phone .contact-icon {
+    display: inline-block;
+    color: #D9B66F;
+    transform-origin: center;
+
+    transition:
+        transform 0.3s ease,
+        color 0.3s ease,
+        filter 0.3s ease;
+}
+
+/* Desktop Hover */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .donation-card .contact-phone:hover .contact-icon {
+        color: #F5D995;
+        transform: translateY(-2px) rotate(-8deg) scale(1.1);
+
+        filter: drop-shadow(
+            0 0 5px rgba(226, 190, 114, 0.4)
+        );
+    }
+}
+
+/* Mobile Tap */
+
+.donation-card .contact-phone:active .contact-icon {
+    transform: scale(0.9);
+    color: #F5D995;
+    transition: transform 0.12s ease;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .donation-card .contact-phone .contact-icon {
+        transition: none;
+    }
+}
+
+    </style>
 </head>
+<style>
+    /* ==========================================
+   MINI PREMIUM BACK TO TOP
+========================================== */
+
+.back-to-top {
+    position: fixed;
+    right: 9px;
+    bottom: 12px;
+
+    width: 24px;
+    height: 24px;
+
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #350B18;
+    color: #D6B56D;
+
+    border: none;
+    outline: none;
+    border-radius: 50%;
+
+    font-size: 17px;
+    font-weight: 900;
+    line-height: 1;
+
+    cursor: pointer;
+    z-index: 999;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.25s ease,
+                visibility 0.25s ease;
+
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Mobile Compact Size */
+
+@media (max-width: 576px) {
+    .back-to-top {
+        width: 23px;
+        height: 23px;
+
+        right: 8px;
+        bottom: 10px;
+
+        font-size: 16px;
+    }
+}
+</style>
 <body>
 
     <header class="navbar">
@@ -46,7 +157,7 @@
 
         <h2 data-en="Eraniel Viswa Brahma Samudhayam"
             data-ta="இரணியல் விஸ்வ பிரம்ம சமுதாய">
-            Eraniel Viswa Brahma Samudhayam
+            Eraniel Viswakarma Samudhayam
         </h2>
 
         <h3 data-en="48th Thiruchendur Kavadi Kattu"
@@ -77,11 +188,6 @@
             <i class="fa-solid fa-star-of-david"></i>
         </div>
 
-        <p class="invitation-label"
-   data-en="Invitation"
-   data-ta="அழைப்பிதழ்">
-    Invitation
-</p>
 
 <h2 data-en="Festival Invitation"
     data-ta="திருவிழா அழைப்பு">
@@ -94,53 +200,81 @@
             48th Thiruchendur Kavadi Kattu
         </h3>
 
-        <p class="invitation-message"
-           data-en="Our printed invitation is being prepared. The official invitation will be available here soon."
-           data-ta="நமது அச்சிடப்பட்ட அழைப்பிதழ் தயாராகிக் கொண்டிருக்கிறது. அதிகாரப்பூர்வ அழைப்பிதழ் விரைவில் இங்கே பதிவேற்றப்படும்.">
-            Our printed invitation is being prepared.
-            The official invitation will be available here soon.
-        </p>
 
-        <div class="invitation-preview">
-            <i class="fa-regular fa-file-pdf"></i>
+        
+<div class="invitation-preview">
+<video class="invitation-bg-video"
+       autoplay
+       muted
+       loop
+       playsinline
+       preload="metadata">
+    <source src="https://res.cloudinary.com/t3itsifw/video/upload/v1798321206/bgv.mp4"
+            type="video/mp4">
+</video>
+    <div class="invitation-date-icon">
+        <i class="fa-regular fa-calendar-days"></i>
+    </div>
 
-            <h4 data-en="Printed Invitation"
-                data-ta="அச்சிடப்பட்ட அழைப்பிதழ்">
-                Printed Invitation
-            </h4>
+    <p class="invitation-date-label"
+       data-en="FESTIVAL DAY"
+       data-ta="திருவிழா நாள்">
+        FESTIVAL DAY
+    </p>
 
-            <p data-en="Coming Soon"
-               data-ta="விரைவில்">
-                Coming Soon
-            </p>
-        </div>
+    <h2 class="invitation-date-number" data-en="Thai · 28"
+        data-ta="தை · 28">Thai · 28
 
-        <div class="invitation-actions">
+    </h2>
 
-            <button class="invitation-btn" disabled>
-                <i class="fa-regular fa-eye"></i>
-                <span data-en="View Invitation"
-                      data-ta="அழைப்பிதழைப் பார்க்க">
-                    View Invitation
-                </span>
-            </button>
+    
 
-            <button class="invitation-btn download-btn" disabled>
-                <i class="fa-solid fa-download"></i>
-                <span data-en="Download Invitation"
-                      data-ta="அழைப்பிதழைப் பதிவிறக்க">
-                    Download Invitation
-                </span>
-            </button>
+    <h4 class="invitation-date-full"
+       data-en="11 February 2027"
+       data-ta="11 பிப்ரவரி 2027">
+        11 February 2027
+</h4>
+<p
+        data-en="Thursday"
+        data-ta="வியாழக்கிழமை">
+         Thursday
+</p>
 
-        </div>
+</div>
 
-        <div class="invitation-bottom">
-            <span data-en="Murugan Thunai"
-                  data-ta="முருகன் துணை">
-                Murugan Thunai
-            </span>
-        </div>
+
+        
+<div class="invitation-actions">
+
+    <!-- View Invitation -->
+    <a href="https://res.cloudinary.com/t3itsifw/image/upload/v1798307300/Notice.jpg"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="invitation-btn">
+
+        <i class="fa-regular fa-eye"></i>
+
+        <span data-en="View Invitation"
+              data-ta="அழைப்பிதழைப் பார்க்க">
+            View Invitation
+        </span>
+    </a>
+
+    <!-- Download Invitation -->
+    <a href="https://res.cloudinary.com/t3itsifw/image/upload/fl_attachment/v1798307300/Notice.jpg"
+       class="invitation-btn download-btn">
+
+        <i class="fa-solid fa-download"></i>
+
+        <span data-en="Download Invitation"
+              data-ta="அழைப்பிதழைப் பதிவிறக்க">
+            Download Invitation
+        </span>
+    </a>
+
+</div>
+
+
 
     </div>
 
@@ -175,7 +309,7 @@
 <section class="contact-donation" id="contact">
 
     <div class="contact-heading">
-        <span>CONTACT & DONATION</span>
+        <span>CONTACT & TAX PAYMENT</span>
 
         <h2 data-en="Contact & Contributions"
     data-ta="தொடர்புக்கு & வரி செலுத்துதல்">
@@ -207,7 +341,7 @@
 
             <div class="qr-container">
                 <img
-                    src="https://res.cloudinary.com/t3itsifw/image/upload/v1797417461/QR2.jpg"
+                    src="https://res.cloudinary.com/t3itsifw/image/upload/v1797753073/QR3.jpg"
                     alt="Ahilesh PR UPI QR Code"
                     class="upi-qr">
             </div>
@@ -216,25 +350,29 @@
 
                 <span class="donation-label">UPI PAYMENT</span>
 
-                <h4>Ahilesh PR</h4>
+                <h4>
+    <span data-en="Ahilesh PR" data-ta="அகிலேஷ் PR">
+        Ahilesh PR
+    </span>
+</h4>
                 <a href="tel:+917708785605" class="contact-phone">
-    <i class="fa-solid fa-phone"></i>
+    <i class="fa-solid fa-phone contact-icon"></i>
     7708785605
 </a>
 
-                <p class="upi-id">aswantha568@okicici</p>
+                <p class="upi-id">ahileshpr03@okhdfcbank</p>
 
                 <div class="donation-actions">
 
                     <button type="button"
                             class="donation-btn"
-                            data-upi="aswantha568@okicici"
+                            data-upi="ahileshpr03@okhdfcbank"
                             onclick="copyUPI(this)">
                         <i class="fa-regular fa-copy"></i>
                         <span>Copy UPI ID</span>
                     </button>
 
-                    <a href="https://res.cloudinary.com/t3itsifw/image/upload/v1797417461/QR2.jpg"
+                    <a href="https://res.cloudinary.com/t3itsifw/image/upload/v1797753073/QR3.jpg"
                        target="_blank"
                        rel="noopener"
                        class="donation-btn">
@@ -268,9 +406,13 @@
 
                 <span class="donation-label">UPI PAYMENT</span>
 
-                <h4>Aswanth A</h4>
+                <h4>
+    <span data-en="Aswanth A" data-ta="அஸ்வந்த் A">
+        Aswanth A
+    </span>
+</h4>
                 <a href="tel:+918300593880" class="contact-phone">
-    <i class="fa-solid fa-phone"></i>
+    <i class="fa-solid fa-phone contact-icon"></i>
     8300593880
 </a>
                 <p class="upi-id">aswantha568@okicici</p>
@@ -307,15 +449,41 @@
 
 </section>
 
-
-    <footer>
-    <p data-en="Murugan Thunai" data-ta="முருகன் துணை">
-        Murugan Thunai
-    </p>
-    <p>© 2027 Kavadi Kattu</p>
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+    ↑
+</button>    
+<footer>
+    <p>© 2027 All rights reserved.</p>
 </footer>
 
-    <script src="{% static 'js/script.js' %}"></script>
 
+    <script src="{% static 'js/script.js' %}"></script>
+    <script>
+    
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", function () {
+
+    if (window.scrollY > 250) {
+        backToTop.classList.add("show");
+    } else {
+        backToTop.classList.remove("show");
+    }
+
+});
+
+backToTop.addEventListener("click", function () {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+</script>
+<div id="copyToast" class="copy-toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMessage">UPI ID Copied Successfully!</span>
+</div>
 </body>
 </html>

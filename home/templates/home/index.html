@@ -55,7 +55,20 @@
         transition: none;
     }
 }
+.invitation-preview {
+    background-color: #260711 !important;
 
+    background-image:
+        linear-gradient(
+            rgba(38, 7, 17, 0.35),
+            rgba(38, 7, 17, 0.50)
+        ),
+        url("https://res.cloudinary.com/t3itsifw/image/upload/v1798320987/WhatsApp_Image_2026-12-27_at_03.03.57.jpg") !important;
+
+    background-size: cover, cover;
+    background-position: center, center;
+    background-repeat: no-repeat;
+}
     </style>
 </head>
 <style>
@@ -120,6 +133,35 @@
         font-size: 16px;
     }
 }
+/* Invitation Buttons - Remove Underline */
+
+.invitation-actions .invitation-btn,
+.invitation-actions .invitation-btn:hover,
+.invitation-actions .invitation-btn:focus,
+.invitation-actions .invitation-btn:active {
+    text-decoration: none !important;
+    cursor: pointer;
+}
+/* =====================================
+   MOBILE TOUCH EFFECTS
+===================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .invitation-btn:active,
+    .contact-card:active,
+    .donation-card:active {
+        transform: scale(0.97);
+        transition: transform 0.15s ease;
+    }
+
+    .invitation-btn,
+    .contact-card,
+    .donation-card {
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
 </style>
 <body>
 

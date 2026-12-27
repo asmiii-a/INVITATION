@@ -527,38 +527,3 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
-/* ==========================================
-   INVITATION SCROLL REVEAL
-========================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-    const invitationCard = document.querySelector(
-        ".invitation-card"
-    );
-
-    if (!invitationCard) return;
-
-    if (!("IntersectionObserver" in window)) {
-        invitationCard.classList.add("invitation-visible");
-        return;
-    }
-
-    const invitationObserver = new IntersectionObserver(
-        (entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add(
-                        "invitation-visible"
-                    );
-
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        {
-            threshold: 0.15
-        }
-    );
-
-    invitationObserver.observe(invitationCard);
-});

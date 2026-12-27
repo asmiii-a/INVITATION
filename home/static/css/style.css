@@ -508,12 +508,12 @@ nav a.active {
     border: 1px dashed rgba(232, 196, 119, 0.8);
     border-radius: 8px;
 
-    background-color: #260711;
+    background-color: #260711 !important;
 
     background-image:
         linear-gradient(
-            rgba(38, 7, 17, 0.48),
-            rgba(38, 7, 17, 0.62)
+            rgba(38, 7, 17, 0.35),
+            rgba(38, 7, 17, 0.50)
         ),
         url("https://res.cloudinary.com/t3itsifw/image/upload/v1798316837/muruganbg.jpg");
 
